@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fossil Explorer - Dig Into Learning!</title>
+<style>
+  :root{
+    --sand:#f4e3c1;
+    --sand-dark:#e3c98f;
+    --brown:#6b4226;
+    --brown-dark:#4a2c18;
+    --green:#4caf7d;
+    --green-dark:#348a5e;
+    --orange:#ff9f43;
+    --orange-dark:#e8862a;
+    --blue:#4aa8d8;
+    --purple:#9b6bd8;
+    --red:#e8604c;
+    --cream:#fffaf0;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Comic Sans MS','Trebuchet MS',sans-serif;
+    background:linear-gradient(180deg,#bfe6f5 0%,#e8f6e0 40%,var(--sand) 100%);
+    min-height:100vh;
+    color:var(--brown-dark);
+    overflow-x:hidden;
+  }
+  .bg-decor{
+    position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+  }
+  .cloud{
+    position:absolute; font-size:3rem; opacity:.6; animation:drift 60s linear infinite;
+  }
+  @keyframes drift{ from{transform:translateX(-10vw);} to{transform:translateX(110vw);} }
+  .dino-float{
+    position:absolute; font-size:2.5rem; opacity:.25; animation:bob 4s ease-in-out infinite;
+  }
+  @keyframes bob{ 0%,100%{transform:translateY(0) rotate(-3deg);} 50%{transform:translateY(-15px) rotate(3deg);} }
+
+  header{
+    text-align:center;
+    padding:30px 20px 15px;
+    position:relative; z-index:2;
+  }
+  header h1{
+    font-size:clamp(1.8rem,5vw,3rem);
+    color:var(--brown-dark);
+    text-shadow:3px 3px 0 var(--orange), -1px -1px 0 #fff;
+    margin:0;
+    letter-spacing:1px;
+  }
+  header p{
+    font-size:1.1rem;
+    color:var(--green-dark);
+    font-weight:bold;
+    margin:8px 0 0;
+  }
+
+  nav{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    padding:10px 15px 20px;
+    position:sticky; top:0; z-index:50;
+    background:rgba(244,227,193,0.92);
+    backdrop-filter:blur(4px);
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+  }
+  nav button{
+    font-family:inherit;
+    font-size:0.95rem;
+    font-weight:bold;
+    padding:10px 16px;
+    border:none;
+    border-radius:30px;
+    background:var(--sand-dark);
+    color:var(--brown-dark);
+    cursor:pointer;
+    transition:transform .15s, background .15s, box-shadow .15s;
+    box-shadow:0 3px 0 rgba(0,0,0,0.15);
+  }
+  nav button:hover{ transform:translateY(-2px); background:var(--orange); color:#fff;}
+  nav button.active{ background:var(--green); color:#fff; box-shadow:0 3px 0 var(--green-dark);}
+
+  main{
+    max-width:900px;
+    margin:0 auto;
+    padding:10px 18px 60px;
+    position:relative; z-index:2;
+  }
+  .section{ display:none; animation:fadeIn .4s ease; }
+  .section.active{ display:block; }
+  @keyframes fadeIn{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+
+  .card-panel{
+    background:var(--cream);
+    border-radius:22px;
+    padding:25px;
+    margin-bottom:25px;
+    box-shadow:0 8px 20px rgba(107,66,38,0.15);
+    border:4px solid var(--sand-dark);
+  }
+  h2{
+    color:var(--brown-dark);
+    font-size:1.6rem;
+    margin-top:0;
+    display:flex; align-items:center; gap:10px;
+  }
+  h3{ color:var(--green-dark); }
+
+  .progress-wrap{
+    background:#fff;
+    border-radius:20px;
+    padding:6px;
+    box-shadow:inset 0 2px 5px rgba(0,0,0,0.1);
+    margin:15px 0;
+    border:3px solid var(--sand-dark);
+  }
+  .progress-bar{
+    height:22px;
+    background:linear-gradient(90deg,var(--green),#7ed9a7);
+    border-radius:14px;
+    width:0%;
+    transition:width .5s ease;
+    display:flex; align-items:center; justify-content:flex-end;
+    padding-right:8px;
+    font-size:0.75rem; font-weight:bold; color:#fff;
+  }
+  .stars-display{
+    text-align:center;
+    font-size:1.4rem;
+    margin:10px 0;
+  }
+  .badge{
+    display:inline-block;
+    background:var(--orange);
+    color:#fff;
+    padding:6px 14px;
+    border-radius:20px;
+    font-weight:bold;
+    font-size:0.85rem;
+    margin:3px;
+    box-shadow:0 3px 0 var(--orange-dark);
+  }
+
+  /* Home page */
+  .hero-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:15px;
+    margin-top:15px;
+  }
+  .hero-tile{
+    background:linear-gradient(145deg,#fff,var(--sand));
+    border-radius:18px;
+    padding:20px 12px;
+    text-align:center;
+    cursor:pointer;
+    border:3px solid var(--sand-dark);
+    transition:transform .2s, box-shadow .2s;
+    box-shadow:0 5px 0 var(--sand-dark);
+  }
+  .hero-tile:hover{ transform:translateY(-5px) scale(1.03); box-shadow:0 10px 15px rgba(0,0,0,0.15);}
+  .hero-tile .emoji{ font-size:2.6rem; display:block; margin-bottom:8px;}
+  .hero-tile .label{ font-weight:bold; color:var(--brown-dark); }
+
+  /* Story / intro */
+  .story-box{
+    background:var(--sand);
+    border-left:6px solid var(--green);
+    padding:16px 18px;
+    border-radius:10px;
+    margin:12px 0;
+    line-height:1.7;
+    font-size:1.08rem;
+  }
+  .speech-char{
+    font-size:2.5rem;
+    float:left;
+    margin-right:12px;
+  }
+
+  /* Flashcards */
+  .flash-area{ display:flex; flex-direction:column; align-items:center; gap:15px;}
+  .flashcard{
+    width:100%;
+    max-width:480px;
+    height:260px;
+    perspective:1200px;
+    cursor:pointer;
+  }
+  .flashcard-inner{
+    position:relative; width:100%; height:100%;
+    transition:transform .6s;
+    transform-style:preserve-3d;
+  }
+  .flashcard.flipped .flashcard-inner{ transform:rotateY(180deg); }
+  .flashcard-face{
+    position:absolute; inset:0;
+    backface-visibility:hidden;
+    border-radius:20px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:20px;
+    text-align:center;
+    font-size:1.2rem;
+    font-weight:bold;
+    box-shadow:0 8px 18px rgba(0,0,0,0.2);
+  }
+  .flashcard-front{ background:linear-gradient(145deg,var(--blue),#7fc4e8); color:#fff;}
+  .flashcard-back{
+    background:linear-gradient(145deg,var(--green),#8fd9af); color:#fff;
+    transform:rotateY(180deg);
+    font-size:1.05rem;
+    font-weight:normal;
+  }
+  .flash-nav{ display:flex; gap:12px; align-items:center; }
+  .flash-counter{ font-weight:bold; color:var(--brown-dark); }
+
+  /* buttons */
+  .btn{
+    font-family:inherit;
+    font-size:1rem;
+    font-weight:bold;
+    padding:10px 20px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    background:var(--orange);
+    color:#fff;
+    box-shadow:0 4px 0 var(--orange-dark);
+    transition:transform .12s;
+  }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn:active{ transform:translateY(2px); box-shadow:0 1px 0 var(--orange-dark);}
+  .btn.green{ background:var(--green); box-shadow:0 4px 0 var(--green-dark);}
+  .btn.blue{ background:var(--blue); box-shadow:0 4px 0 #2d7ca8;}
+  .btn.purple{ background:var(--purple); box-shadow:0 4px 0 #6f45a8;}
+  .btn:disabled{ opacity:.5; cursor:not-allowed; }
+
+  /* Quiz */
+  .quiz-q{
+    font-size:1.15rem;
+    font-weight:bold;
+    margin-bottom:14px;
+    line-height:1.5;
+  }
+  .quiz-options{ display:flex; flex-direction:column; gap:10px; }
+  .quiz-option{
+    text-align:left;
+    background:#fff;
+    border:3px solid var(--sand-dark);
+    border-radius:14px;
+    padding:12px 16px;
+    cursor:pointer;
+    font-family:inherit;
+    font-size:1rem;
+    transition:background .15s, transform .1s;
+  }
+  .quiz-option:hover{ background:var(--sand); transform:translateX(3px);}
+  .quiz-option.correct{ background:var(--green); color:#fff; border-color:var(--green-dark);}
+  .quiz-option.wrong{ background:var(--red); color:#fff; border-color:#b8392a;}
+  .quiz-option:disabled{ cursor:default; }
+  .feedback{
+    margin-top:12px;
+    padding:10px 14px;
+    border-radius:10px;
+    font-weight:bold;
+  }
+  .feedback.good{ background:#d7f5e3; color:var(--green-dark); }
+  .feedback.bad{ background:#fbd9d3; color:#a8402f; }
+
+  /* Matching game */
+  .match-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+  }
+  @media(max-width:600px){ .match-grid{ grid-template-columns:1fr; } }
+  .match-col h4{ text-align:center; color:var(--brown-dark); }
+  .match-item{
+    background:#fff;
+    border:3px solid var(--sand-dark);
+    border-radius:14px;
+    padding:12px 14px;
+    margin-bottom:10px;
+    cursor:pointer;
+    font-weight:bold;
+    text-align:center;
+    transition:all .15s;
+  }
+  .match-item.selected{ background:var(--orange); color:#fff; border-color:var(--orange-dark); transform:scale(1.03);}
+  .match-item.matched{ background:var(--green); color:#fff; border-color:var(--green-dark); opacity:.7; cursor:default;}
+  .match-item.shake{ animation:shake .4s; }
+  @keyframes shake{ 0%,100%{transform:translateX(0);} 25%{transform:translateX(-6px);} 75%{transform:translateX(6px);} }
+
+  /* Fill in blank */
+  .blank-item{
+    background:var(--sand);
+    border-radius:14px;
+    padding:14px 16px;
+    margin-bottom:14px;
+    line-height:1.8;
+  }
+  .blank-input{
+    font-family:inherit;
+    font-size:1rem;
+    padding:5px 8px;
+    border:2px solid var(--brown);
+    border-radius:8px;
+    width:140px;
+    text-align:center;
+  }
+  .blank-input.correct{ background:#d7f5e3; border-color:var(--green-dark); }
+  .blank-input.wrong{ background:#fbd9d3; border-color:#a8402f; }
+
+  /* Memory game */
+  .memory-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+    max-width:520px;
+    margin:0 auto;
+  }
+  @media(max-width:500px){ .memory-grid{ grid-template-columns:repeat(3,1fr);} }
+  .memory-card{
+    aspect-ratio:1;
+    background:var(--brown);
+    border-radius:12px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.8rem;
+    cursor:pointer;
+    box-shadow:0 4px 0 var(--brown-dark);
+    transition:transform .15s;
+    user-select:none;
+  }
+  .memory-card.flipped, .memory-card.matched{
+    background:var(--cream);
+    box-shadow:0 2px 0 var(--sand-dark);
+  }
+  .memory-card.matched{ background:var(--green); opacity:.6; }
+  .memory-stats{ text-align:center; margin-bottom:10px; font-weight:bold; }
+
+  /* sequence game */
+  .seq-list{ list-style:none; padding:0; }
+  .seq-item{
+    background:#fff;
+    border:3px solid var(--sand-dark);
+    border-radius:12px;
+    padding:12px 16px;
+    margin-bottom:8px;
+    cursor:grab;
+    font-weight:bold;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .seq-item.dragging{ opacity:.4; }
+  .seq-num{
+    background:var(--blue);
+    color:#fff;
+    width:28px; height:28px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:0.9rem;
+    flex-shrink:0;
+  }
+
+  .confetti{
+    position:fixed; top:-20px; font-size:1.5rem; pointer-events:none; z-index:999;
+    animation:fall linear forwards;
+  }
+  @keyframes fall{ to{ transform:translateY(105vh) rotate(360deg); opacity:0.3; } }
+
+  .final-screen{ text-align:center; }
+  .final-screen .trophy{ font-size:5rem; }
+
+  .diet-icons{ font-size:2rem; text-align:center; }
+  .tip-box{
+    background:#eaf6ff;
+    border:2px dashed var(--blue);
+    border-radius:12px;
+    padding:12px 16px;
+    margin:14px 0;
+    font-size:0.95rem;
+  }
+  footer{
+    text-align:center; padding:20px; color:var(--brown); font-size:0.85rem; opacity:.7;
+  }
+  .reveal-ans{
+    background:none; border:2px solid var(--purple); color:var(--purple);
+    border-radius:10px; padding:6px 12px; font-weight:bold; cursor:pointer; margin-top:8px;
+  }
+  .reveal-ans:hover{ background:var(--purple); color:#fff; }
+  .ans-box{
+    display:none; margin-top:8px; background:#f1e8fb; padding:10px; border-radius:10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-decor" id="bgDecor"></div>
+
+<header>
+  <h1>🦴 Fossil Explorer 🦕</h1>
+  <p>Dig up knowledge like a real paleontologist!</p>
+</header>
+
+<nav id="mainNav">
+  <button data-sec="home" class="active">🏠 Home</button>
+  <button data-sec="story">📖 Story</button>
+  <button data-sec="flashcards">🃏 Flashcards</button>
+  <button data-sec="match">🔗 Matching</button>
+  <button data-sec="sequence">🔢 Sequence</button>
+  <button data-sec="blanks">✏️ Fill-In</button>
+  <button data-sec="quiz">🧠 Quiz</button>
+  <button data-sec="memory">🧩 Memory</button>
+  <button data-sec="boss">🏆 Boss Challenge</button>
+</nav>
+
+<main>
+
+  <!-- HOME -->
+  <section class="section active" id="home">
+    <div class="card-panel">
+      <h2>👋 Welcome, Junior Paleontologist!</h2>
+      <div class="story-box">
+        <span class="speech-char">🦴</span>
+        Hi there! I'm <strong>Fossy the Friendly Fossil Hunter</strong>. Today we're going on an adventure back in time to learn all about <strong>fossils</strong> — the amazing clues that ancient animals and plants left behind! By the end of this adventure, you'll be a true fossil expert. Ready? Let's dig in!
+      </div>
+      <div class="stars-display" id="totalStars">⭐ Stars collected: 0 / 40</div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="homeProgress">0%</div>
+      </div>
+      <div id="badgeDisplay"></div>
+    </div>
+
+    <div class="card-panel">
+      <h2>🗺️ Choose Your Adventure</h2>
+      <div class="hero-grid">
+        <div class="hero-tile" data-go="story"><span class="emoji">📖</span><span class="label">Learn the Story</span></div>
+        <div class="hero-tile" data-go="flashcards"><span class="emoji">🃏</span><span class="label">Flashcards</span></div>
+        <div class="hero-tile" data-go="match"><span class="emoji">🔗</span><span class="label">Matching Game</span></div>
+        <div class="hero-tile" data-go="sequence"><span class="emoji">🔢</span><span class="label">Fix the Sequence</span></div>
+        <div class="hero-tile" data-go="blanks"><span class="emoji">✏️</span><span class="label">Fill in the Gaps</span></div>
+        <div class="hero-tile" data-go="quiz"><span class="emoji">🧠</span><span class="label">Super Quiz</span></div>
+        <div class="hero-tile" data-go="memory"><span class="emoji">🧩</span><span class="label">Memory Match</span></div>
+        <div class="hero-tile" data-go="boss"><span class="emoji">🏆</span><span class="label">Boss Challenge</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="section" id="story">
+    <div class="card-panel">
+      <h2>📖 What IS a Fossil Anyway?</h2>
+      <div class="story-box">
+        <span class="speech-char">🦴</span>
+        A long, long time ago, a little fish was swimming in a muddy lake. One day, it died and sank to the bottom. Instead of disappearing forever, something magical happened — it got buried in soft mud! Over thousands and thousands of years, that mud turned into hard rock, and the fish's bones turned into stone too. That stone copy of the fish is called a <strong>fossil</strong>!
+      </div>
+      <div class="tip-box">💡 <strong>Big Idea:</strong> Fossils are the preserved remains or traces of animals, plants, and other living things from long, long ago.</div>
+    </div>
+
+    <div class="card-panel">
+      <h2>🔍 Why Do Scientists LOVE Fossils?</h2>
+      <div class="story-box">
+        <span class="speech-char">🔬</span>
+        Imagine finding a diary written by a dinosaur! Fossils are kind of like that. They are <strong>evidence</strong> — like clues in a mystery — that tell scientists what kinds of plants and animals lived long ago, and how living things have <strong>changed (evolved)</strong> over millions of years.
+      </div>
+    </div>
+
+    <div class="card-panel">
+      <h2>🌴 Fossils Are Like Time-Travel Postcards</h2>
+      <div class="story-box">
+        <span class="speech-char">🌍</span>
+        A fossil can tell us about the <strong>environment</strong> (the kind of place) the organism lived in, and sometimes even its <strong>diet</strong> (what it liked to eat)!
+      </div>
+      <div class="diet-icons">🐟🐚🦪 → 💧 "I lived in water!"</div>
+      <div class="diet-icons">🦴🐾 (2 or 4 legs) → 🌳 "I lived on land (or both)!"</div>
+      <div class="tip-box">
+        <strong>🦷 Tooth Detective Tips:</strong><br>
+        🔪 Sharp, pointy teeth = <strong>Carnivore</strong> (meat-eater)<br>
+        🌿 Flat teeth = <strong>Herbivore</strong> (plant-eater)<br>
+        🍽️ Both kinds of teeth = <strong>Omnivore</strong> (eats everything!)
+      </div>
+    </div>
+
+    <div class="card-panel">
+      <h2>🪨 How Does Fossilization Happen?</h2>
+      <div class="story-box">
+        <span class="speech-char">⏳</span>
+        <strong>Fossilization</strong> is super rare — most living things decay (rot away) before they ever get the chance to become a fossil! Only a tiny, tiny number of plants and animals ever become one. Here's the amazing step-by-step journey:
+      </div>
+      <ol style="font-size:1.05rem; line-height:2;">
+        <li>🦴 <strong>Step 1:</strong> An organism (plant or animal) dies.</li>
+        <li>🏖️ <strong>Step 2:</strong> It gets buried in mud or silt (soft sediment).</li>
+        <li>🫥 <strong>Step 3:</strong> The soft parts decay, and minerals seep in to fill the spaces, replacing the bones.</li>
+        <li>🪨 <strong>Step 4:</strong> Over a very long time, the sediment around it turns into rock.</li>
+        <li>⛏️ <strong>Step 5:</strong> A scientist (maybe you!) discovers the fossil!</li>
+      </ol>
+      <div class="tip-box">💡 Sometimes, the bones decay completely and leave an empty space called a <strong>cast</strong> — kind of like a mold! That empty space can fill up with minerals to make a stone copy of the organism.</div>
+    </div>
+
+    <div class="card-panel">
+      <h2>📝 Key Words to Remember</h2>
+      <div class="story-box" style="columns:1;">
+        <strong>Fossil</strong> — preserved remains or traces of ancient life.<br><br>
+        <strong>Fossilization</strong> — the process of a living thing turning into a fossil.<br><br>
+        <strong>Organism</strong> — any living thing (plant or animal).<br><br>
+        <strong>Model</strong> — something made to represent and explain a real thing or process.<br><br>
+        <strong>Physical Evidence</strong> — real proof you can see or touch that helps explain something.
+      </div>
+    </div>
+
+    <div style="text-align:center;">
+      <button class="btn green" data-go="flashcards">Next: Practice with Flashcards →</button>
+    </div>
+  </section>
+
+  <!-- FLASHCARDS -->
+  <section class="section" id="flashcards">
+    <div class="card-panel">
+      <h2>🃏 Flashcard Dig Site</h2>
+      <p>Tap a card to flip it and reveal the answer! Collect a star every time you flip through a full deck.</p>
+      <div class="flash-area">
+        <div class="flashcard" id="flashcard">
+          <div class="flashcard-inner">
+            <div class="flashcard-face flashcard-front" id="flashFront">Loading...</div>
+            <div class="flashcard-face flashcard-back" id="flashBack">...</div>
+          </div>
+        </div>
+        <div class="flash-nav">
+          <button class="btn blue" id="flashPrev">⬅ Prev</button>
+          <span class="flash-counter" id="flashCounter">1 / 10</span>
+          <button class="btn blue" id="flashNext">Next ➡</button>
+        </div>
+        <button class="btn purple" id="flashShuffle">🔀 Shuffle Deck</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MATCHING -->
+  <section class="section" id="match">
+    <div class="card-panel">
+      <h2>🔗 Match the Clue to the Meaning</h2>
+      <p>Click one card on the left, then click its matching partner on the right!</p>
+      <div class="match-grid">
+        <div class="match-col">
+          <h4>Term</h4>
+          <div id="matchLeft"></div>
+        </div>
+        <div class="match-col">
+          <h4>Meaning</h4>
+          <div id="matchRight"></div>
+        </div>
+      </div>
+      <div class="stars-display" id="matchStatus">Matches found: 0 / 6</div>
+      <div style="text-align:center;"><button class="btn purple" id="matchReset">🔄 Reset Game</button></div>
+    </div>
+  </section>
+
+  <!-- SEQUENCE -->
+  <section class="section" id="sequence">
+    <div class="card-panel">
+      <h2>🔢 Put the Fossil Steps in Order!</h2>
+      <p>Drag and drop the steps (or use the arrow buttons) to put them in the correct order, from first to last.</p>
+      <ul class="seq-list" id="seqList"></ul>
+      <div style="text-align:center;">
+        <button class="btn green" id="seqCheck">✅ Check My Order</button>
+        <button class="btn purple" id="seqReset">🔄 Shuffle Again</button>
+      </div>
+      <div class="feedback" id="seqFeedback" style="display:none;"></div>
+    </div>
+  </section>
+
+  <!-- BLANKS -->
+  <section class="section" id="blanks">
+    <div class="card-panel">
+      <h2>✏️ Fill In the Missing Words</h2>
+      <p>Type the correct word in each blank, then click "Check My Answers"!</p>
+      <div id="blanksContainer"></div>
+      <div style="text-align:center;">
+        <button class="btn green" id="blanksCheck">✅ Check My Answers</button>
+        <button class="btn purple" id="blanksReset">🔄 Try Again</button>
+      </div>
+      <div class="feedback" id="blanksFeedback" style="display:none;"></div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="section" id="quiz">
+    <div class="card-panel">
+      <h2>🧠 Super Fossil Quiz</h2>
+      <div class="progress-wrap"><div class="progress-bar" id="quizProgress">0%</div></div>
+      <div id="quizArea"></div>
+    </div>
+  </section>
+
+  <!-- MEMORY -->
+  <section class="section" id="memory">
+    <div class="card-panel">
+      <h2>🧩 Fossil Memory Match</h2>
+      <p>Flip two cards at a time to find matching pairs of fossil terms and pictures!</p>
+      <div class="memory-stats" id="memoryStats">Tries: 0 | Pairs found: 0 / 8</div>
+      <div class="memory-grid" id="memoryGrid"></div>
+      <div style="text-align:center; margin-top:15px;">
+        <button class="btn purple" id="memoryReset">🔄 New Game</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOSS CHALLENGE -->
+  <section class="section" id="boss">
+    <div class="card-panel">
+      <h2>🏆 Boss Challenge: Become a Fossil Master!</h2>
+      <p>This is the big final test — a mix of everything you've learned! Answer all questions to earn your <strong>Fossil Master Certificate</strong>!</p>
+      <div class="progress-wrap"><div class="progress-bar" id="bossProgress">0%</div></div>
+      <div id="bossArea"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>Made with 🦴 for curious young scientists. Keep digging — you're doing amazing!</footer>
+
+<script>
+(function(){
+
+// ---------- STATE ----------
+let state = {
+  stars: 0,
+  flashSeen: new Set(),
+  matchDone: false,
+  seqDone: false,
+  blanksDone: false,
+  quizScore: 0,
+  quizDone: false,
+  memoryDone: false,
+  bossScore: 0,
+  bossDone: false
+};
+const TOTAL_STARS = 40;
+
+function addStars(n){
+  state.stars = Math.min(TOTAL_STARS, state.stars + n);
+  updateHome();
+  launchConfetti(6);
+}
+function updateHome(){
+  document.getElementById('totalStars').textContent = `⭐ Stars collected: ${state.stars} / ${TOTAL_STARS}`;
+  const pct = Math.round((state.stars/TOTAL_STARS)*100);
+  const bar = document.getElementById('homeProgress');
+  bar.style.width = pct + '%';
+  bar.textContent = pct + '%';
+  renderBadges();
+}
+function renderBadges(){
+  const badges = [];
+  if(state.flashSeen.size >= flashData.length) badges.push('🃏 Flashcard Pro');
+  if(state.matchDone) badges.push('🔗 Matching Master');
+  if(state.seqDone) badges.push('🔢 Sequence Star');
+  if(state.blanksDone) badges.push('✏️ Gap-Filler Genius');
+  if(state.quizDone) badges.push('🧠 Quiz Champion');
+  if(state.memoryDone) badges.push('🧩 Memory Wizard');
+  if(state.bossDone) badges.push('🏆 Fossil Master');
+  document.getElementById('badgeDisplay').innerHTML = badges.map(b=>`<span class="badge">${b}</span>`).join(' ');
+}
+
+function launchConfetti(n){
+  const emojis = ['🦴','⭐','🦕','🦖','🐚','✨'];
+  for(let i=0;i<n;i++){
+    const el = document.createElement('div');
+    el.className = 'confetti';
+    el.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    el.style.left = Math.random()*100+'vw';
+    el.style.animationDuration = (2+Math.random()*2)+'s';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(), 4000);
+  }
+}
+
+// background decor
+(function bg(){
+  const wrap = document.getElementById('bgDecor');
+  const clouds = ['☁️','☁️','🌤️'];
+  for(let i=0;i<4;i++){
+    const c = document.createElement('div');
+    c.className='cloud';
+    c.textContent = clouds[i%clouds.length];
+    c.style.top = (5+i*12)+'%';
+    c.style.animationDuration = (40+i*15)+'s';
+    c.style.animationDelay = (-i*10)+'s';
+    wrap.appendChild(c);
+  }
+  const dinos = ['🦴','🦕','🐚','🦖','🪨','🌿'];
+  for(let i=0;i<8;i++){
+    const d = document.createElement('div');
+    d.className='dino-float';
+    d.textContent = dinos[i%dinos.length];
+    d.style.top = Math.random()*90+'%';
+    d.style.left = Math.random()*95+'%';
+    d.style.animationDelay = (-Math.random()*4)+'s';
+    wrap.appendChild(d);
+  }
+})();
+
+// ---------- NAVIGATION ----------
+function goTo(sec){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(sec).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active', b.dataset.sec===sec));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+document.getElementById('mainNav').addEventListener('click', e=>{
+  const btn = e.target.closest('button');
+  if(btn) goTo(btn.dataset.sec);
+});
+document.querySelectorAll('[data-go]').forEach(el=>{
+  el.addEventListener('click', ()=>goTo(el.dataset.go));
+});
+
+// ---------- FLASHCARDS ----------
+const flashData = [
+  {q:"What is a fossil?", a:"The preserved remains or traces of animals, plants, or other living things from the past."},
+  {q:"Why do scientists study fossils?", a:"Because fossils are evidence of past life — they show what lived long ago and how living things evolved (changed) over time."},
+  {q:"What can fossils tell us besides what the organism looked like?", a:"The environment it lived in, and sometimes its diet (what it ate)."},
+  {q:"If a fossil is of a clam, fish, or mollusk, where did it likely live?", a:"In a water environment, like an ocean or lake!"},
+  {q:"If a fossil has sharp, pointy teeth, what was its diet?", a:"It was a carnivore — it ate other animals!"},
+  {q:"If a fossil has flat teeth, what was its diet?", a:"It was a herbivore — it ate plants!"},
+  {q:"What is fossilization?", a:"The process of a once-living organism slowly turning into a fossil. It's very rare!"},
+  {q:"Why don't most organisms become fossils?", a:"Because most living things decay (rot away) before fossilization can happen."},
+  {q:"What happens after an organism dies and gets buried in mud?", a:"Soft tissue decays, and minerals seep in to replace the bones, eventually turning them to stone."},
+  {q:"What is a 'cast' fossil?", a:"When bones fully decay, they leave an empty mold. If minerals fill that mold, it creates a stone copy of the organism."}
+];
+let flashIndex = 0;
+function renderFlash(){
+  document.getElementById('flashFront').textContent = flashData[flashIndex].q;
+  document.getElementById('flashBack').textContent = flashData[flashIndex].a;
+  document.getElementById('flashCounter').textContent = `${flashIndex+1} / ${flashData.length}`;
+  document.getElementById('flashcard').classList.remove('flipped');
+}
+document.getElementById('flashcard').addEventListener('click', function(){
+  this.classList.toggle('flipped');
+  state.flashSeen.add(flashIndex);
+  if(state.flashSeen.size === flashData.length){
+    addStars(5);
+  }
+  updateHome();
+});
+document.getElementById('flashNext').addEventListener('click', ()=>{
+  flashIndex = (flashIndex+1) % flashData.length;
+  renderFlash();
+});
+document.getElementById('flashPrev').addEventListener('click', ()=>{
+  flashIndex = (flashIndex-1+flashData.length) % flashData.length;
+  renderFlash();
+});
+document.getElementById('flashShuffle').addEventListener('click', ()=>{
+  for(let i=flashData.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [flashData[i],flashData[j]] = [flashData[j],flashData[i]];
+  }
+  flashIndex = 0;
+  renderFlash();
+});
+renderFlash();
+
+// ---------- MATCHING ----------
+const matchPairs = [
+  {term:"Fossil", def:"Preserved remains or traces of past life"},
+  {term:"Fossilization", def:"The rare process of becoming a fossil"},
+  {term:"Carnivore clue", def:"Sharp, pointy teeth"},
+  {term:"Herbivore clue", def:"Flat teeth"},
+  {term:"Water animal clue", def:"Clam, fish, or mollusk fossil"},
+  {term:"Cast fossil", def:"A stone copy formed when minerals fill an empty mold"}
+];
+let matchState = { leftSel:null, rightSel:null, found:0 };
+function renderMatch(){
+  matchState = { leftSel:null, rightSel:null, found:0 };
+  const left = [...matchPairs].sort(()=>Math.random()-0.5);
+  const right = [...matchPairs].sort(()=>Math.random()-0.5);
+  const leftEl = document.getElementById('matchLeft');
+  const rightEl = document.getElementById('matchRight');
+  leftEl.innerHTML=''; rightEl.innerHTML='';
+  left.forEach(p=>{
+    const d = document.createElement('div');
+    d.className='match-item';
+    d.textContent = p.term;
+    d.dataset.term = p.term;
+    d.addEventListener('click', ()=>selectMatch(d,'left'));
+    leftEl.appendChild(d);
+  });
+  right.forEach(p=>{
+    const d = document.createElement('div');
+    d.className='match-item';
+    d.textContent = p.def;
+    d.dataset.term = p.term;
+    d.addEventListener('click', ()=>selectMatch(d,'right'));
+    rightEl.appendChild(d);
+  });
+  document.getElementById('matchStatus').textContent = `Matches found: 0 / ${matchPairs.length}`;
+}
+function selectMatch(el, side){
+  if(el.classList.contains('matched')) return;
+  if(side==='left'){
+    document.querySelectorAll('#matchLeft .match-item').forEach(i=>i.classList.remove('selected'));
+    el.classList.add('selected');
+    matchState.leftSel = el;
+  } else {
+    document.querySelectorAll('#matchRight .match-item').forEach(i=>i.classList.remove('selected'));
+    el.classList.add('selected');
+    matchState.rightSel = el;
+  }
+  if(matchState.leftSel && matchState.rightSel){
+    if(matchState.leftSel.dataset.term === matchState.rightSel.dataset.term){
+      matchState.leftSel.classList.add('matched');
+      matchState.rightSel.classList.add('matched');
+      matchState.leftSel.classList.remove('selected');
+      matchState.rightSel.classList.remove('selected');
+      matchState.found++;
+      document.getElementById('matchStatus').textContent = `Matches found: ${matchState.found} / ${matchPairs.length}`;
+      matchState.leftSel = null; matchState.rightSel = null;
+      if(matchState.found === matchPairs.length){
+        state.matchDone = true;
+        addStars(5);
+      }
+    } else {
+      [matchState.leftSel, matchState.rightSel].forEach(e=>{
+        e.classList.add('shake');
+        setTimeout(()=>e.classList.remove('shake'),400);
+      });
+      setTimeout(()=>{
+        matchState.leftSel.classList.remove('selected');
+        matchState.rightSel.classList.remove('selected');
+        matchState.leftSel=null; matchState.rightSel=null;
+      },500);
+    }
+  }
+}
+document.getElementById('matchReset').addEventListener('click', renderMatch);
+renderMatch();
+
+// ---------- SEQUENCE ----------
+const seqSteps = [
+  "An organism (plant or animal) dies.",
+  "It gets buried in mud or silt (sediment).",
+  "Soft parts decay; minerals seep in and replace the bones.",
+  "Over a long time, the surrounding sediment turns into rock.",
+  "A scientist discovers the fossil!"
+];
+let seqOrder = [];
+function renderSeq(){
+  seqOrder = seqSteps.map((s,i)=>({text:s, correctIndex:i}));
+  for(let i=seqOrder.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [seqOrder[i],seqOrder[j]] = [seqOrder[j],seqOrder[i]];
+  }
+  const list = document.getElementById('seqList');
+  list.innerHTML = '';
+  seqOrder.forEach((item,idx)=>{
+    const li = document.createElement('li');
+    li.className='seq-item';
+    li.draggable = true;
+    li.dataset.correct = item.correctIndex;
+    li.innerHTML = `<span class="seq-num">${idx+1}</span><span>${item.text}</span>`;
+    addDragHandlers(li);
+    list.appendChild(li);
+  });
+  document.getElementById('seqFeedback').style.display='none';
+}
+function addDragHandlers(li){
+  li.addEventListener('dragstart', ()=>li.classList.add('dragging'));
+  li.addEventListener('dragend', ()=>{
+    li.classList.remove('dragging');
+    renumber();
+  });
+}
+document.getElementById('seqList').addEventListener('dragover', e=>{
+  e.preventDefault();
+  const list = document.getElementById('seqList');
+  const dragging = document.querySelector('.dragging');
+  const after = [...list.querySelectorAll('.seq-item:not(.dragging)')].find(el=>{
+    const box = el.getBoundingClientRect();
+    return e.clientY < box.top + box.height/2;
+  });
+  if(after) list.insertBefore(dragging, after);
+  else list.appendChild(dragging);
+});
+function renumber(){
+  document.querySelectorAll('#seqList .seq-item').forEach((li,idx)=>{
+    li.querySelector('.seq-num').textContent = idx+1;
+  });
+}
+document.getElementById('seqCheck').addEventListener('click', ()=>{
+  const items = [...document.querySelectorAll('#seqList .seq-item')];
+  const correct = items.every((li,idx)=> Number(li.dataset.correct) === idx);
+  const fb = document.getElementById('seqFeedback');
+  fb.style.display='block';
+  if(correct){
+    fb.className='feedback good';
+    fb.textContent = "🎉 Perfect! That's exactly how fossilization happens!";
+    if(!state.seqDone){ state.seqDone = true; addStars(5); }
+  } else {
+    fb.className='feedback bad';
+    fb.textContent = "Not quite the right order yet — try dragging the steps again! Think about what happens first.";
+  }
+});
+document.getElementById('seqReset').addEventListener('click', renderSeq);
+renderSeq();
+
+// ---------- FILL IN BLANKS ----------
+const blanksData = [
+  {text:"A ______ is the preserved remains or traces of an animal or plant from the past.", answer:"fossil"},
+  {text:"Scientists study fossils because they are ______ of past life.", answer:"evidence"},
+  {text:"An organism with sharp, pointy teeth probably ate other animals, making it a ______.", answer:"carnivore"},
+  {text:"An organism with flat teeth probably ate plants, making it a ______.", answer:"herbivore"},
+  {text:"The process of an organism slowly turning into a fossil is called ______.", answer:"fossilization"},
+  {text:"Most organisms ______ before they ever get the chance to become fossils.", answer:"decay"}
+];
+function renderBlanks(){
+  const container = document.getElementById('blanksContainer');
+  container.innerHTML = '';
+  blanksData.forEach((b,idx)=>{
+    const div = document.createElement('div');
+    div.className='blank-item';
+    const parts = b.text.split('______');
+    div.innerHTML = `${idx+1}. ${parts[0]}<input type="text" class="blank-input" data-answer="${b.answer}" autocomplete="off">${parts[1]}`;
+    container.appendChild(div);
+  });
+  document.getElementById('blanksFeedback').style.display='none';
+}
+document.getElementById('blanksCheck').addEventListener('click', ()=>{
+  const inputs = document.querySelectorAll('.blank-input');
+  let correctCount = 0;
+  inputs.forEach(inp=>{
+    const val = inp.value.trim().toLowerCase();
+    const ans = inp.dataset.answer.toLowerCase();
+    if(val === ans){
+      inp.classList.add('correct'); inp.classList.remove('wrong');
+      correctCount++;
+    } else {
+      inp.classList.add('wrong'); inp.classList.remove('correct');
+    }
+  });
+  const fb = document.getElementById('blanksFeedback');
+  fb.style.display='block';
+  if(correctCount === inputs.length){
+    fb.className='feedback good';
+    fb.textContent = `🎉 Amazing! You got all ${inputs.length} correct!`;
+    if(!state.blanksDone){ state.blanksDone = true; addStars(5); }
+  } else {
+    fb.className='feedback bad';
+    fb.textContent = `You got ${correctCount} / ${inputs.length} correct. Check the red boxes and try again!`;
+  }
+});
+document.getElementById('blanksReset').addEventListener('click', renderBlanks);
+renderBlanks();
+
+// ---------- QUIZ ----------
+const quizData = [
+  {q:"What is a fossil?", options:["A living animal found today","The preserved remains or traces of ancient life","A type of rock with no history","A modern plant"], correct:1},
+  {q:"Why do scientists study fossils?", options:["To predict the weather","Because they are evidence of past life and show how living things changed over time","To build houses","To find treasure"], correct:1},
+  {q:"A fossil of a clam is found. What does this tell us about where it lived?", options:["It lived in a desert","It lived in a water environment","It lived on a mountain","It lived in a cave"], correct:1},
+  {q:"An animal fossil has sharp, pointed teeth. What was its diet most likely?", options:["Only plants","Only rocks","Other animals (carnivore)","Nothing, it didn't eat"], correct:2},
+  {q:"An animal fossil has flat teeth. What was its diet most likely?", options:["Plants (herbivore)","Other animals only","Metal","Water only"], correct:0},
+  {q:"What is fossilization?", options:["An organism instantly turning to gold","The process of a once-living thing slowly becoming a fossil","A kind of volcano","A type of weather"], correct:1},
+  {q:"Why don't most living things become fossils?", options:["They are too big","They usually decay before fossilization can happen","There isn't enough mud on Earth","Scientists stop it from happening"], correct:1},
+  {q:"Put this in order: after an organism dies, what usually happens next?", options:["It is discovered by a scientist","It is buried in mud or sediment","It turns into rock immediately","It becomes a live animal again"], correct:1},
+  {q:"What is a 'cast' fossil?", options:["A fossil made of plastic","A stone copy formed when minerals fill an empty mold left by decayed bones","A fossil that can move","A living organism"], correct:1},
+  {q:"Two fossils — a fish and a palm tree — are found in a cold mountain region today. What can we infer?", options:["The mountain was always cold","The area was once a warm environment, like near a warm ocean","Fish can live in snow","Palm trees grow best in snow"], correct:1}
+];
+let quizIndex = 0, quizCorrect = 0, quizAnswered = false;
+function renderQuiz(){
+  const area = document.getElementById('quizArea');
+  if(quizIndex >= quizData.length){
+    area.innerHTML = `
+      <div class="final-screen">
+        <div class="trophy">🏆</div>
+        <h3>Quiz Complete!</h3>
+        <p style="font-size:1.3rem;">You scored <strong>${quizCorrect} / ${quizData.length}</strong></p>
+        <button class="btn green" id="quizRestart">🔄 Try Again</button>
+      </div>`;
+    document.getElementById('quizRestart').addEventListener('click', ()=>{
+      quizIndex=0; quizCorrect=0; renderQuiz();
+    });
+    if(!state.quizDone){
+      state.quizDone = true;
+      addStars(Math.round((quizCorrect/quizData.length)*10));
+    }
+    document.getElementById('quizProgress').style.width='100%';
+    document.getElementById('quizProgress').textContent='100%';
+    return;
+  }
+  quizAnswered = false;
+  const item = quizData[quizIndex];
+  const pct = Math.round((quizIndex/quizData.length)*100);
+  const bar = document.getElementById('quizProgress');
+  bar.style.width = pct+'%'; bar.textContent = pct+'%';
+  area.innerHTML = `
+    <div class="quiz-q">Question ${quizIndex+1} of ${quizData.length}: ${item.q}</div>
+    <div class="quiz-options">
+      ${item.options.map((o,i)=>`<button class="quiz-option" data-i="${i}">${o}</button>`).join('')}
+    </div>
+    <div class="feedback" id="qFeedback" style="display:none;"></div>
+    <div style="text-align:right; margin-top:14px;"><button class="btn blue" id="qNext" style="display:none;">Next ➡</button></div>
+  `;
+  area.querySelectorAll('.quiz-option').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      if(quizAnswered) return;
+      quizAnswered = true;
+      const chosen = Number(btn.dataset.i);
+      const correct = item.correct;
+      area.querySelectorAll('.quiz-option').forEach((b,i)=>{
+        b.disabled = true;
+        if(i===correct) b.classList.add('correct');
+        else if(i===chosen) b.classList.add('wrong');
+      });
+      const fb = document.getElementById('qFeedback');
+      fb.style.display='block';
+      if(chosen===correct){
+        fb.className='feedback good';
+        fb.textContent='✅ Correct! Great fossil detective work!';
+        quizCorrect++;
+      } else {
+        fb.className='feedback bad';
+        fb.textContent='❌ Not quite — the correct answer is highlighted in green.';
+      }
+      document.getElementById('qNext').style.display='inline-block';
+    });
+  });
+  document.getElementById('qNext').addEventListener('click', ()=>{
+    quizIndex++;
+    renderQuiz();
+  });
+}
+renderQuiz();
+
+// ---------- MEMORY GAME ----------
+const memoryBase = [
+  {key:'fossil', label:'🦴 Fossil'},
+  {key:'water', label:'🐚 Water Clue'},
+  {key:'sharp', label:'🔪 Carnivore'},
+  {key:'flat', label:'🌿 Herbivore'},
+  {key:'bury', label:'🏖️ Buried'},
+  {key:'mineral', label:'💎 Minerals'},
+  {key:'rock', label:'🪨 Turns to Rock'},
+  {key:'discover', label:'⛏️ Discovered'}
+];
+let memState = {cards:[], flipped:[], matched:0, tries:0, lock:false};
+function renderMemory(){
+  memState = {cards:[], flipped:[], matched:0, tries:0, lock:false};
+  let deck = [];
+  memoryBase.forEach(item=>{
+    deck.push({...item, id:item.key+'-a'});
+    deck.push({...item, id:item.key+'-b'});
+  });
+  deck = deck.sort(()=>Math.random()-0.5);
+  memState.cards = deck;
+  const grid = document.getElementById('memoryGrid');
+  grid.innerHTML = '';
+  deck.forEach((card,idx)=>{
+    const d = document.createElement('div');
+    d.className='memory-card';
+    d.dataset.idx = idx;
+    d.dataset.key = card.key;
+    d.textContent = '❓';
+    d.addEventListener('click', ()=>flipMemory(idx));
+    grid.appendChild(d);
+  });
+  updateMemStats();
+}
+function updateMemStats(){
+  document.getElementById('memoryStats').textContent = `Tries: ${memState.tries} | Pairs found: ${memState.matched} / ${memoryBase.length}`;
+}
+function flipMemory(idx){
+  if(memState.lock) return;
+  const el = document.querySelector(`#memoryGrid .memory-card[data-idx="${idx}"]`);
+  if(el.classList.contains('matched') || el.classList.contains('flipped')) return;
+  el.classList.add('flipped');
+  el.textContent = memState.cards[idx].label;
+  memState.flipped.push(idx);
+  if(memState.flipped.length === 2){
+    memState.lock = true;
+    memState.tries++;
+    const [i1,i2] = memState.flipped;
+    const c1 = memState.cards[i1], c2 = memState.cards[i2];
+    setTimeout(()=>{
+      const el1 = document.querySelector(`#memoryGrid .memory-card[data-idx="${i1}"]`);
+      const el2 = document.querySelector(`#memoryGrid .memory-card[data-idx="${i2}"]`);
+      if(c1.key === c2.key){
+        el1.classList.add('matched'); el2.classList.add('matched');
+        memState.matched++;
+        if(memState.matched === memoryBase.length && !state.memoryDone){
+          state.memoryDone = true;
+          addStars(5);
+        }
+      } else {
+        el1.classList.remove('flipped'); el1.textContent='❓';
+        el2.classList.remove('flipped'); el2.textContent='❓';
+      }
+      memState.flipped = [];
+      memState.lock = false;
+      updateMemStats();
+    }, 700);
+    updateMemStats();
+  }
+}
+document.getElementById('memoryReset').addEventListener('click', renderMemory);
+renderMemory();
+
+// ---------- BOSS CHALLENGE ----------
+const bossData = [
+  {type:'mc', q:"A student finds two fossils in a warm wooded region — one animal, one plant, and both need lots of water to survive. What's the best inference?", options:["They lived in a desert","They lived in a wooded area with access to water","They lived on the moon","They lived underground only"], correct:1},
+  {type:'mc', q:"A fish fossil and a palm tree fossil are found together in a cold mountain region today. What does this suggest?", options:["The region was always cold","The region was once warm, likely near a warm ocean","Fish can survive on mountains normally","Nothing can be inferred"], correct:1},
+  {type:'mc', q:"Erik presses a leaf into play dough, removes it, and buries it. Carol presses a leaf into clay, removes it, and pours glue into the imprint. Whose model better represents real fossilization?", options:["Erik, because play dough decomposes","Carol, because the glue acts like minerals filling the imprint","Erik, because burying things always makes fossils","Carol, because clay is colorful"], correct:1},
+  {type:'mc', q:"Which sequence is correct?", options:["Organism dies → decays & minerals fill in → buried in sediment → turns to rock → discovered","Organism dies → buried in sediment → decays & minerals fill in → turns to rock → discovered","Organism dies → turns to rock → buried → discovered → decays","Discovered → dies → buried → decays → turns to rock"], correct:1},
+  {type:'mc', q:"What can fossils tell scientists about an ancient organism?", options:["Its favorite color","The environment it lived in and sometimes its diet","Its name","Nothing useful"], correct:1},
+  {type:'fill', q:"Fill in the blank: A fossil with sharp teeth likely belonged to a ______.", answer:"carnivore"},
+  {type:'fill', q:"Fill in the blank: The rare process of becoming a fossil is called ______.", answer:"fossilization"},
+  {type:'fill', q:"Fill in the blank: Fossils are the preserved remains or ______ of past organisms.", answer:"traces"}
+];
+let bossIndex = 0, bossCorrect = 0, bossAnswered=false;
+function renderBoss(){
+  const area = document.getElementById('bossArea');
+  if(bossIndex >= bossData.length){
+    const pct = Math.round((bossCorrect/bossData.length)*100);
+    area.innerHTML = `
+      <div class="final-screen">
+        <div class="trophy">${pct>=80?'🏆':'🦴'}</div>
+        <h3>${pct>=80? "You did it! You're a Fossil Master!" : "Great effort, young explorer!"}</h3>
+        <p style="font-size:1.3rem;">Final Score: <strong>${bossCorrect} / ${bossData.length}</strong> (${pct}%)</p>
+        ${pct>=80 ? '<p>🎓 <strong>Certificate of Fossil Mastery Earned!</strong></p>' : '<p>Review the Story and Flashcards, then try the Boss Challenge again to earn your certificate!</p>'}
+        <button class="btn green" id="bossRestart">🔄 Try Again</button>
+      </div>`;
+    document.getElementById('bossRestart').addEventListener('click', ()=>{
+      bossIndex=0; bossCorrect=0; renderBoss();
+    });
+    document.getElementById('bossProgress').style.width='100%';
+    document.getElementById('bossProgress').textContent='100%';
+    if(!state.bossDone && pct>=80){
+      state.bossDone = true;
+      addStars(10);
+      launchConfetti(20);
+    }
+    return;
+  }
+  bossAnswered = false;
+  const item = bossData[bossIndex];
+  const pct = Math.round((bossIndex/bossData.length)*100);
+  const bar = document.getElementById('bossProgress');
+  bar.style.width=pct+'%'; bar.textContent=pct+'%';
+
+  if(item.type==='mc'){
+    area.innerHTML = `
+      <div class="quiz-q">Question ${bossIndex+1} of ${bossData.length}: ${item.q}</div>
+      <div class="quiz-options">
+        ${item.options.map((o,i)=>`<button class="quiz-option" data-i="${i}">${o}</button>`).join('')}
+      </div>
+      <div class="feedback" id="bFeedback" style="display:none;"></div>
+      <div style="text-align:right; margin-top:14px;"><button class="btn blue" id="bNext" style="display:none;">Next ➡</button></div>
+    `;
+    area.querySelectorAll('.quiz-option').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        if(bossAnswered) return;
+        bossAnswered = true;
+        const chosen = Number(btn.dataset.i);
+        area.querySelectorAll('.quiz-option').forEach((b,i)=>{
+          b.disabled = true;
+          if(i===item.correct) b.classList.add('correct');
+          else if(i===chosen) b.classList.add('wrong');
+        });
+        const fb = document.getElementById('bFeedback');
+        fb.style.display='block';
+        if(chosen===item.correct){
+          fb.className='feedback good'; fb.textContent='✅ Correct! You really know your fossils!';
+          bossCorrect++;
+        } else {
+          fb.className='feedback bad'; fb.textContent='❌ Close! The correct answer is shown in green.';
+        }
+        document.getElementById('bNext').style.display='inline-block';
+      });
+    });
+    document.getElementById('bNext').addEventListener('click', ()=>{ bossIndex++; renderBoss(); });
+  } else {
+    area.innerHTML = `
+      <div class="quiz-q">Question ${bossIndex+1} of ${bossData.length}: ${item.q}</div>
+      <input type="text" class="blank-input" id="bossFillInput" style="width:220px;">
+      <button class="btn green" id="bossFillCheck" style="margin-left:10px;">Check</button>
+      <div class="feedback" id="bFeedback" style="display:none;"></div>
+      <div style="text-align:right; margin-top:14px;"><button class="btn blue" id="bNext" style="display:none;">Next ➡</button></div>
+    `;
+    document.getElementById('bossFillCheck').addEventListener('click', ()=>{
+      if(bossAnswered) return;
+      bossAnswered = true;
+      const input = document.getElementById('bossFillInput');
+      const val = input.value.trim().toLowerCase();
+      const fb = document.getElementById('bFeedback');
+      fb.style.display='block';
+      if(val === item.answer.toLowerCase()){
+        input.classList.add('correct');
+        fb.className='feedback good'; fb.textContent='✅ Correct!';
+        bossCorrect++;
+      } else {
+        input.classList.add('wrong');
+        fb.className='feedback bad'; fb.textContent=`❌ The correct answer was "${item.answer}".`;
+      }
+      document.getElementById('bNext').style.display='inline-block';
+    });
+    document.getElementById('bNext').addEventListener('click', ()=>{ bossIndex++; renderBoss(); });
+  }
+}
+renderBoss();
+
+updateHome();
+})();
+</script>
+
+</body>
+</html>
