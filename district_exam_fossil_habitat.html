@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>District Exam Prep: Fossils and Habitats | Grade 3 Science</title>
+<style>
+:root{--sand:#f4e3c1;--sand-dark:#e3c98f;--brown:#6b4226;--brown-dark:#4a2c18;--green:#3f9f70;--green-dark:#2e7a54;--orange:#ff9f43;--orange-dark:#e8862a;--blue:#3d98cc;--blue-dark:#2b749e;--purple:#8b5fd0;--purple-dark:#6a45a8;--red:#e0564a;--cream:#fffaf0}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Trebuchet MS','Segoe UI',Verdana,sans-serif;background:linear-gradient(180deg,#bfe6f5 0%,#e8f6e0 40%,var(--sand) 100%) fixed;min-height:100vh;color:var(--brown-dark);overflow-x:hidden;font-size:17px;line-height:1.45}
+.bg-decor{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.cloud{position:absolute;font-size:3rem;opacity:.55;animation:drift 60s linear infinite}
+@keyframes drift{from{transform:translateX(-10vw)}to{transform:translateX(110vw)}}
+.dino-float{position:absolute;font-size:2.4rem;opacity:.18;animation:bob 4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(3deg)}}
+header{text-align:center;padding:24px 16px 10px;position:relative;z-index:2}
+header h1{font-family:'Comic Sans MS','Trebuchet MS',sans-serif;font-size:clamp(1.6rem,5vw,2.8rem);margin:0;color:var(--brown-dark);text-shadow:3px 3px 0 var(--orange),-1px -1px 0 #fff}
+header p{margin:8px 0 0;color:var(--green-dark);font-weight:bold}
+.topbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.pill{background:#fff;border:3px solid var(--sand-dark);border-radius:999px;padding:5px 13px;font-weight:bold;font-size:.9rem}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:10px 12px 14px;position:sticky;top:0;z-index:50;background:rgba(244,227,193,.94);backdrop-filter:blur(4px);box-shadow:0 4px 10px rgba(0,0,0,.08)}
+nav button{font-family:inherit;font-size:.9rem;font-weight:bold;padding:9px 13px;border:none;border-radius:30px;background:var(--sand-dark);color:var(--brown-dark);cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15);min-height:40px}
+nav button:hover{background:var(--orange);color:#fff}
+nav button.active{background:var(--green);color:#fff;box-shadow:0 3px 0 var(--green-dark)}
+@media(max-width:700px){nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}nav button{white-space:nowrap;flex:0 0 auto}}
+main{max-width:940px;margin:0 auto;padding:10px 16px 60px;position:relative;z-index:2}
+.section{display:none;animation:fadeIn .35s ease}.section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card-panel{background:var(--cream);border-radius:22px;padding:22px;margin-bottom:22px;box-shadow:0 8px 20px rgba(107,66,38,.14);border:4px solid var(--sand-dark)}
+.card-panel.mini{padding:14px 18px;margin-bottom:12px}
+h2{font-family:'Comic Sans MS','Trebuchet MS',sans-serif;font-size:1.5rem;margin:0 0 10px;color:var(--brown-dark)}
+h3{color:var(--green-dark);margin:.4em 0}h4{margin:.6em 0 .3em}
+.tiny{font-size:.85rem;opacity:.8}
+.story-box{background:var(--sand);border-left:6px solid var(--green);padding:14px 16px;border-radius:10px;margin:10px 0;line-height:1.65}
+.tip-box{background:#eaf6ff;border:2px dashed var(--blue);border-radius:12px;padding:12px 15px;margin:12px 0}
+.warnbox{background:#fff3e0;border:2px dashed var(--orange);border-radius:12px;padding:12px 15px;margin:12px 0}
+.btn{font-family:inherit;font-size:1rem;font-weight:bold;padding:10px 18px;border:none;border-radius:30px;cursor:pointer;background:var(--orange);color:#fff;box-shadow:0 4px 0 var(--orange-dark);min-height:44px}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--orange-dark)}
+.btn.green{background:var(--green);box-shadow:0 4px 0 var(--green-dark)}
+.btn.blue{background:var(--blue);box-shadow:0 4px 0 var(--blue-dark)}
+.btn.purple{background:var(--purple);box-shadow:0 4px 0 var(--purple-dark)}
+.btn.red{background:var(--red);box-shadow:0 4px 0 #b5372d}
+.btn.ghost{background:#fff;color:var(--brown-dark);border:2px solid var(--sand-dark);box-shadow:none}
+.btn.big{font-size:1.3rem;padding:14px 30px}.btn.small{padding:6px 12px;font-size:.85rem;min-height:36px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}.row.center{justify-content:center}
+.cat-grid,.hero-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px;margin-top:12px}
+.hero-tile{font-family:inherit;color:inherit;background:linear-gradient(145deg,#fff,var(--sand));border-radius:18px;padding:16px 12px;text-align:center;cursor:pointer;border:3px solid var(--sand-dark);box-shadow:0 5px 0 var(--sand-dark);transition:transform .15s}
+.hero-tile:hover:not(:disabled){transform:translateY(-4px)}
+.hero-tile:disabled{opacity:.4;cursor:default}
+.hero-tile .emoji{font-size:2.2rem;display:block;margin-bottom:6px}.hero-tile .label{font-weight:bold;display:block}.hero-tile small{display:block;font-size:.8rem;opacity:.8;margin-top:3px}
+.hero-tile .cnt{font-weight:bold;color:var(--green-dark);opacity:1}
+.progress-wrap{background:#fff;border-radius:20px;padding:5px;box-shadow:inset 0 2px 5px rgba(0,0,0,.1);margin:10px 0;border:3px solid var(--sand-dark)}
+.progress-bar{height:20px;background:linear-gradient(90deg,var(--green),#7ed9a7);border-radius:14px;min-width:34px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-size:.72rem;font-weight:bold;color:#fff;transition:width .4s}
+.scorerow{display:flex;gap:14px;flex-wrap:wrap;font-weight:bold;font-size:.9rem;margin-bottom:10px;align-items:center}
+.lvl{background:var(--sand);border-radius:12px;padding:2px 10px;margin-left:auto}
+.quiz-q{font-size:1.15rem;font-weight:bold;margin:8px 0 12px;line-height:1.55}
+.pickmsg{font-weight:bold;color:var(--purple-dark);margin-bottom:8px}
+.stim{background:#fff;border:2px solid var(--sand-dark);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:.95rem;overflow-x:auto}
+.stim .pic{display:block;line-height:1.6}
+table.chart{border-collapse:collapse;width:100%}table.chart th{background:var(--brown);color:#fff;text-align:left;padding:6px 9px}table.chart td{border-top:1px solid var(--sand-dark);padding:6px 9px;vertical-align:top}
+.quiz-options{display:flex;flex-direction:column;gap:9px}
+.quiz-option{text-align:left;font-family:inherit;font-size:1rem;color:inherit;background:#fff;border:3px solid var(--sand-dark);border-radius:14px;padding:11px 15px;cursor:pointer;line-height:1.4}
+.quiz-option:hover:not(:disabled){background:var(--sand)}
+.quiz-option.selected{border-color:var(--purple);background:#f3ecff}
+.quiz-option.correct{background:var(--green);color:#fff;border-color:var(--green-dark)}
+.quiz-option.wrong{background:var(--red);color:#fff;border-color:#b5372d}
+.quiz-option:disabled{cursor:default;opacity:1}
+.feedback{margin-top:12px;padding:10px 14px;border-radius:10px;line-height:1.5}
+.feedback.good{background:#d7f5e3;color:#1f6a45}.feedback.bad{background:#fbd9d3;color:#8f3022}.feedback.warn{background:#fff0cf;color:#7a5200}
+.say{margin-top:6px;font-style:italic}
+.final-screen{text-align:center}.trophy{font-size:4.5rem}.bigscore{font-size:2.2rem;font-weight:bold;color:var(--green-dark);margin:.2em 0}
+.wronglist{text-align:left;margin-top:14px}
+.review-item{background:#fff;border:2px solid var(--sand-dark);border-radius:12px;padding:10px 13px;margin:9px 0}
+.review-item .ra{color:var(--green-dark);margin-top:4px}.review-item .rw{font-size:.92rem;margin-top:3px;opacity:.9}
+.tf-card{font-size:1.35rem;font-weight:bold;text-align:center;background:#fff;border:4px solid var(--sand-dark);border-radius:20px;padding:30px 18px;margin:12px 0}
+.blank-item{background:var(--sand);border-radius:14px;padding:12px 15px;margin-bottom:11px;line-height:2}
+.blank-input{font-family:inherit;font-size:1rem;padding:5px 8px;border:2px solid var(--brown);border-radius:8px;width:150px;text-align:center;margin:0 4px}
+.blank-input.correct{background:#d7f5e3;border-color:var(--green-dark)}.blank-input.wrong{background:#fbd9d3;border-color:#a8402f}.blank-input.shown{background:#fff0cf;border-color:var(--orange-dark)}
+.bank{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 14px}.chip{background:#fff;border:2px solid var(--blue);border-radius:999px;padding:3px 12px;font-weight:bold;color:var(--blue-dark)}
+.explain-ta{width:100%;font-family:inherit;font-size:1rem;padding:10px;border:3px solid var(--sand-dark);border-radius:12px;margin:8px 0}
+.ans-box{margin-top:10px;background:#f1e8fb;padding:10px 13px;border-radius:10px}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:560px){.match-grid{gap:8px}.match-item{font-size:.85rem;padding:9px 7px}}
+.match-item{display:block;width:100%;font-family:inherit;font-size:.95rem;color:inherit;background:#fff;border:3px solid var(--sand-dark);border-radius:14px;padding:11px 12px;margin-bottom:9px;cursor:pointer;font-weight:bold;text-align:center}
+.match-item.selected{background:var(--orange);color:#fff;border-color:var(--orange-dark)}.match-item.matched{background:var(--green);color:#fff;border-color:var(--green-dark);opacity:.7;cursor:default}
+.match-item.shake{animation:shake .4s}@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.stars-display{text-align:center;font-size:1.1rem;font-weight:bold;margin:10px 0}
+.seq-list{list-style:none;padding:0;margin:10px 0}
+.seq-item{background:#fff;border:3px solid var(--sand-dark);border-radius:12px;padding:10px 12px;margin-bottom:8px;display:flex;align-items:center;gap:10px;font-weight:bold}
+.seq-item.dragging{opacity:.4}.seq-item.good{border-color:var(--green);background:#e6f8ee}.seq-item.bad{border-color:var(--red);background:#fdeceb}
+.seq-num{background:var(--blue);color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.seq-text{flex:1}.seq-btns{display:flex;flex-direction:column;gap:3px}.seq-btns button{border:2px solid var(--sand-dark);background:var(--cream);border-radius:8px;cursor:pointer;font-size:.8rem;padding:2px 9px;min-height:26px}
+.memory-stats{text-align:center;font-weight:bold;margin-bottom:10px}
+.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;max-width:640px;margin:0 auto}
+@media(max-width:520px){.memory-grid{grid-template-columns:repeat(3,1fr)}}
+.memory-card{aspect-ratio:1.15;font-family:inherit;font-size:.88rem;font-weight:bold;color:var(--brown-dark);background:var(--brown);border:none;border-radius:12px;box-shadow:0 4px 0 var(--brown-dark);cursor:pointer;padding:4px;line-height:1.2;color:#fff;overflow:hidden}
+.memory-card.flipped{background:#fff;color:var(--brown-dark);box-shadow:0 2px 0 var(--sand-dark);border:3px solid var(--blue)}
+.memory-card.flipped.clue{border-color:var(--orange)}
+.memory-card.matched{background:var(--green);color:#fff;border-color:var(--green-dark);opacity:.75}
+.flash-area{display:flex;flex-direction:column;align-items:center;gap:14px}
+.flashcard{width:100%;max-width:520px;height:270px;perspective:1200px;cursor:pointer}
+.flashcard-inner{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.flashcard.flipped .flashcard-inner{transform:rotateY(180deg)}
+.flashcard-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;display:flex;align-items:center;justify-content:center;padding:22px;text-align:center;font-size:1.25rem;font-weight:bold;box-shadow:0 8px 18px rgba(0,0,0,.2);color:#fff}
+.flashcard-front{background:linear-gradient(145deg,var(--blue),#7fc4e8)}.flashcard-back{background:linear-gradient(145deg,var(--green),#8fd9af);transform:rotateY(180deg);font-size:1.1rem;font-weight:normal}
+.decks{display:flex;gap:8px;justify-content:center;margin-bottom:10px}.deckbtn,.tabbtn{font-family:inherit;font-weight:bold;border:3px solid var(--sand-dark);background:#fff;border-radius:999px;padding:8px 16px;cursor:pointer}
+.deckbtn.active,.tabbtn.active{background:var(--green);color:#fff;border-color:var(--green-dark)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabpane{display:none}.tabpane.active{display:block}
+.habtable{width:100%;border-collapse:collapse;font-size:.9rem;background:#fff;border-radius:10px;overflow:hidden}.habtable th{background:var(--green-dark);color:#fff;padding:8px;text-align:left}.habtable td{padding:8px;border-top:1px solid var(--sand-dark);vertical-align:top}
+.tablewrap{overflow-x:auto}
+.planitem{display:block;padding:8px 10px;background:#fff;border:2px solid var(--sand-dark);border-radius:12px;margin:7px 0;cursor:pointer}
+.planitem input{width:20px;height:20px;vertical-align:middle;margin-right:6px}
+.readygrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.ready{background:#fff;border:3px solid var(--sand-dark);border-radius:16px;text-align:center;padding:10px}.ready b{display:block;font-size:1.7rem;color:var(--green-dark)}
+.badge{display:inline-block;background:var(--orange);color:#fff;padding:5px 13px;border-radius:20px;font-weight:bold;font-size:.85rem;margin:3px;box-shadow:0 3px 0 var(--orange-dark)}
+.examtop{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:10px;padding:6px 0}
+.timer{font-size:1.4rem;font-weight:bold;background:#fff;border:3px solid var(--sand-dark);border-radius:14px;padding:4px 14px}.timer.low{background:#fff0cf;border-color:var(--orange);color:#a14d00}
+.qgrid{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px}
+.qdot{font-family:inherit;width:34px;height:34px;border-radius:9px;border:2px solid var(--sand-dark);background:#fff;font-weight:bold;cursor:pointer;font-size:.8rem}
+.qdot.done{background:#bfe9cf;border-color:var(--green)}.qdot.flag{outline:3px solid var(--orange)}.qdot.cur{background:var(--brown);color:#fff;border-color:var(--brown-dark)}
+.confetti{position:fixed;top:-20px;font-size:1.5rem;pointer-events:none;z-index:999;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg);opacity:.3}}
+footer{text-align:center;padding:20px;color:var(--brown);font-size:.85rem;opacity:.75;position:relative;z-index:2}
+ul.checks{padding-left:22px}ul.checks li{margin:6px 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.flashcard:focus-visible{outline:4px solid #7b4dd8;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="bg-decor" id="bgDecor"></div>
+<header>
+  <h1>🦴 District Exam Prep 🌿</h1>
+  <p>Fossils &amp; Georgia Habitats • Grade 3 Science • Keep that 100%!</p>
+  <div class="topbar"><span class="pill" id="topStars">⭐ 0 stars</span><span class="pill" id="topLevel">Fossil Digger</span><span class="pill" id="topAcc">Accuracy 0%</span></div>
+</header>
+<nav id="mainNav">
+  <button data-sec="home" class="active">🏠 Home</button>
+  <button data-sec="learn">📖 Learn</button>
+  <button data-sec="flash">🃏 Flashcards</button>
+  <button data-sec="quiz">🧠 Quiz Lab</button>
+  <button data-sec="tf">⚡ Fact or Fib</button>
+  <button data-sec="blanks">✏️ Fill-In</button>
+  <button data-sec="explain">✍️ Explain It</button>
+  <button data-sec="match">🔗 Matching</button>
+  <button data-sec="sequence">🔢 Sequence</button>
+  <button data-sec="memory">🧩 Memory</button>
+  <button data-sec="mock">📝 Mock Exam</button>
+  <button data-sec="review">🔁 Mistakes</button>
+</nav>
+<main>
+
+<section class="section active" id="home">
+  <div class="card-panel">
+    <h2>👋 Welcome back, Scientist!</h2>
+    <div class="story-box">You already scored <b>100% on Fossils</b> and <b>98% on Habitats</b>. This page has <b><span id="qCount">0</span> quiz questions</b> plus fill-ins, explain-it writing, games and a real 45-minute mock exam to help you keep that great score on the district test.</div>
+    <div class="readygrid">
+      <div class="ready"><b id="readyF">–</b>Fossil accuracy</div>
+      <div class="ready"><b id="readyH">–</b>Habitat accuracy</div>
+      <div class="ready"><b id="readyM">–</b>Best Full Mock</div>
+      <div class="ready"><b id="readyMissed">0</b>To fix</div>
+    </div>
+    <div id="badgeBox"></div>
+  </div>
+  <div class="card-panel">
+    <h2>✅ Tonight's Game Plan (about 45–60 minutes)</h2>
+    <p class="tiny">Short rounds work better than one long cram. Tick each one when done.</p>
+    <div id="planBox"></div>
+    <div class="tip-box">😴 Sleep matters more than one extra quiz. Stop at a good time and rest. You are ready!</div>
+  </div>
+  <div class="card-panel">
+    <h2>🗺️ Choose Your Adventure</h2>
+    <div class="hero-grid">
+      <div class="hero-tile" data-go="learn"><span class="emoji">📖</span><span class="label">Learn / Test Tricks</span></div>
+      <div class="hero-tile" data-go="flash"><span class="emoji">🃏</span><span class="label">Flashcards</span></div>
+      <div class="hero-tile" data-go="quiz"><span class="emoji">🧠</span><span class="label">Quiz Lab</span></div>
+      <div class="hero-tile" data-go="blanks"><span class="emoji">✏️</span><span class="label">Fill-In</span></div>
+      <div class="hero-tile" data-go="explain"><span class="emoji">✍️</span><span class="label">Explain It</span></div>
+      <div class="hero-tile" data-go="memory"><span class="emoji">🧩</span><span class="label">Memory Games</span></div>
+      <div class="hero-tile" data-go="mock"><span class="emoji">📝</span><span class="label">Mock Exam</span></div>
+      <div class="hero-tile" data-go="review"><span class="emoji">🔁</span><span class="label">Fix Mistakes</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="learn">
+  <div class="tabs">
+    <button class="tabbtn active" data-tab="tabF">🦴 Fossils</button>
+    <button class="tabbtn" data-tab="tabH">🌲 Habitats</button>
+    <button class="tabbtn" data-tab="tabT">🎯 Test Tricks</button>
+  </div>
+
+  <div class="tabpane active" id="tabF">
+    <div class="card-panel"><h2>What IS a Fossil?</h2>
+      <div class="story-box">A fossil is the <b>preserved remains or traces</b> of an organism (any living thing) from long, long ago. Remains are parts like bones, teeth and shells. Traces are signs like footprints and burrows.</div>
+      <div class="tip-box"><b>Big idea:</b> Fossils are <b>evidence</b>. They tell scientists what lived long ago, where it lived (environment), sometimes what it ate (diet), and how living things have <b>changed</b> over time.</div></div>
+    <div class="card-panel"><h2>🔍 Be a Fossil Detective</h2>
+      <div class="story-box"><b>Where did it live?</b><br>🐚 Clam, snail, or fish fossil = lived in <b>water</b>.<br>🦴 Legs for walking = lived on <b>land</b>.<br>🌴 Palm or fish fossil in a cold place today = the place was once <b>warm</b>.<br>🐚 Shell fossils on a mountain = the land was once under <b>water</b>.</div>
+      <div class="tip-box"><b>🦷 Tooth clues:</b><br>🔪 Sharp, pointy = <b>Carnivore</b> (meat-eater)<br>🌿 Flat = <b>Herbivore</b> (plant-eater)<br>🍽️ Both = <b>Omnivore</b></div>
+      <div class="story-box"><b>Fossils vs. living things:</b> Some fossils look a lot like organisms alive today (a fossil fern and a fern look alike). Others are <b>extinct</b>, which means none are left alive. We only know about them from fossils.</div></div>
+    <div class="card-panel"><h2>🪨 How Fossils Form (rare!)</h2>
+      <p>Most organisms <b>decay</b> or get eaten before they can become fossils. Only a tiny number do.</p>
+      <ol style="line-height:2">
+        <li>🦴 The organism <b>dies</b>.</li>
+        <li>🏖️ It is <b>buried quickly</b> in sediment (mud, silt, sand).</li>
+        <li>💎 Soft parts decay and <b>minerals</b> seep in and replace the bones.</li>
+        <li>🪨 Over a <b>very long time</b> the sediment turns into <b>rock</b>.</li>
+        <li>⛏️ A scientist <b>discovers</b> the fossil.</li></ol>
+      <div class="tip-box"><b>Kinds of fossils:</b> <b>Mold</b> = empty space shaped like the organism. <b>Cast</b> = stone copy that fills the mold. <b>Imprint</b> = print of a leaf or shell. <b>Trace fossil</b> = footprint or burrow. <b>Amber</b> = hardened tree sap that traps insects.</div>
+      <div class="story-box"><b>Models:</b> A model represents a real process (for example pressing a shell into clay, then pouring plaster in). Plaster is like <b>minerals</b> filling the mold. A model is faster than real life, and that is one thing it cannot show exactly.</div></div>
+    <div class="card-panel"><h2>📝 Key Words</h2><div class="story-box"><b>Fossil</b> • <b>Fossilization</b> • <b>Organism</b> • <b>Evidence</b> • <b>Physical evidence</b> (real proof you can see or touch) • <b>Model</b> • <b>Sediment</b> • <b>Mold</b> • <b>Cast</b> • <b>Extinct</b> • <b>Carnivore</b> • <b>Herbivore</b> • <b>Omnivore</b></div></div>
+  </div>
+
+  <div class="tabpane" id="tabH">
+    <div class="card-panel"><h2>🏡 What Is a Habitat?</h2>
+      <div class="story-box">A habitat is the natural home of an organism. It must provide the five survival needs: <b>food, water, air, shelter, protection</b>. An organism <b>thrives</b> when the habitat meets all its needs.</div>
+      <div class="tip-box"><b>Power sentence:</b> "This organism can thrive because its <u>feature</u> helps it get what it needs in that habitat." (or "cannot survive because the habitat does not give it ____.")</div></div>
+    <div class="card-panel"><h2>🗺️ Georgia Habitats at a Glance</h2>
+      <div class="tablewrap"><table class="habtable"><thead><tr><th>Habitat</th><th>Clues</th><th>Plants</th><th>Animals</th></tr></thead><tbody>
+        <tr><td><b>Mountain</b></td><td>Rugged ridges, waterfalls, lots of rain, cooler at higher elevation</td><td>Maple, laurel, pine</td><td>Black bear, deer, salamander, trout, woodpecker</td></tr>
+        <tr><td><b>Piedmont</b></td><td>Central Georgia, rolling hills, red clay soil, lakes and rivers</td><td>Dogwood, live oak, pine</td><td>Deer, raccoon, rattlesnake, brown thrasher</td></tr>
+        <tr><td><b>Marsh &amp; Swamp</b></td><td>Low land often flooded; wet, low-nutrient soil; warm</td><td>Marsh grass, cypress, tupelo, pitcher plant</td><td>Alligator, heron, water moccasin, green tree frog</td></tr>
+        <tr><td><b>Coast</b></td><td>Sandy beaches, barrier islands, salt spray</td><td>Longleaf pine, live oak &amp; Spanish moss, magnolia, palm</td><td>Seagull, ghost crab, gopher tortoise</td></tr>
+        <tr><td><b>Atlantic Ocean</b></td><td>Open salt water off the southeast coast</td><td>Seaweed, seagrass, algae</td><td>Shrimp, sea turtle, sea star, lobster, right whale</td></tr></tbody></table></div></div>
+    <div class="card-panel"><h2>🦶 Adaptations</h2>
+      <div class="story-box"><b>Adaptation</b> = a body part or behavior that helps survival.<br>🦆 Webbed feet = swim. 🐾 Sharp claws, no webbing = land animal.<br>🍃 Thick waxy leaves = block salty spray (coast). 🌲 Needle leaves = hold water in freezing winters (mountains).<br>🌱 Broad, deep roots = get water. 🪴 Pitcher plant traps insects = gets nutrients in low-nutrient soil.<br>🐦 Long legs and beak (heron, wood stork) = wade in shallow water for fish.<br><b>Behaviors:</b> <b>Hibernation</b> = deep winter sleep. <b>Migration</b> = move to another place. <b>Camouflage</b> = blend in. <b>Mimicry</b> = copy another organism.</div></div>
+    <div class="card-panel"><h2>⚖️ Why Can It Live Here but Not There? (4d)</h2>
+      <div class="story-box">Compare the organism's <b>needs</b> with the <b>new habitat</b>.<br>🐊 Alligator → needs warm sunny places → <b>cold mountain winters</b> are too cold.<br>🌴 Palm tree → needs warm climate → mountains are too cool.<br>🌊 Seaweed → needs salt water → a pond is fresh water.<br>🪴 Pitcher plant → needs warm, very wet, muddy ground → dry Piedmont garden is not wet enough.<br>🐦 Brown thrasher → low shrubs and neighborhoods, not thick woods → fits the Piedmont.<br>🦀 Crab → ocean features, needs humidity and warmth → would not survive in the mountains.<br>🐦 Wood stork → freshwater wetlands: needs freshwater fish, shallow wading water, trees to nest → coast is missing some of these.</div></div>
+    <div class="card-panel"><h2>🏗️ When a Habitat Changes (4e)</h2>
+      <div class="story-box">Ask: <b>Which survival need was lost or hurt?</b><br>🌳 Trees cut down → less shelter and food → animals <b>move away</b> or numbers drop (not "all die at once").<br>🌊 Flood → hurts ground nesters.<br>🐄 Cattle added → less grass for deer → they <b>starve or move</b>.<br>🦋 Milkweed removed → monarchs <b>adjust their migration path</b>.<br>🎣 Better fishing technology → fish <b>population decreases</b>.<br>🏭 Chemical pollution → fish <b>get sick or die</b>.<br>🛡️ Protecting habitats → <b>balanced ecosystem</b>. Destroying habitats → <b>endangerment or extinction</b>.</div></div>
+  </div>
+
+  <div class="tabpane" id="tabT">
+    <div class="card-panel"><h2>🎯 Test-Day Tricks</h2>
+      <ul class="checks">
+        <li><b>Read twice.</b> Circle words like <b>BEST</b>, <b>LEAST</b>, <b>NOT</b>, <b>TWO</b>.</li>
+        <li><b>Look at the chart or picture first</b> and underline the organism's needs.</li>
+        <li><b>Match needs to the new place:</b> temperature, water type (fresh or salt), soil, food, shelter.</li>
+        <li><b>Cross out silly answers</b> first, then compare the last two.</li>
+        <li>Be careful with extreme words like <b>all</b>, <b>never</b>, <b>always</b>, <b>anywhere</b>. They are usually wrong.</li>
+        <li>For <b>"Pick TWO"</b>, choose exactly two.</li>
+        <li><b>One matching clue is not enough.</b> Rain does not make a palm tree safe in cold mountains.</li>
+        <li>Fossil clues: <b>teeth = diet</b>, <b>clam/fish = water</b>, <b>palm/fish in cold place = once warm</b>.</li>
+        <li>Pace yourself: about <b>1 minute per question</b> for 45 minutes, and leave time to check.</li>
+        <li>If you are stuck, flag it, move on, and come back.</li></ul></div>
+    <div class="card-panel"><h2>🗣️ Say It Like a Scientist</h2>
+      <div class="story-box"><b>Claim:</b> "The palm tree will not survive." <b>Evidence:</b> "The mountains are cold." <b>Reasoning:</b> "Palm trees need a warm climate, so the cold would harm it."</div></div>
+  </div>
+</section>
+
+<section class="section" id="flash"><div class="card-panel"><h2>🃏 Flashcard Dig Site</h2>
+  <p>Say the answer out loud, then tap the card to flip it. Go through every card in a deck for bonus stars.</p>
+  <div class="decks"><button class="deckbtn active" data-deck="fossil">🦴 Fossils</button><button class="deckbtn" data-deck="habitat">🌲 Habitats</button></div>
+  <div class="flash-area">
+    <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Flashcard, press Enter to flip"><div class="flashcard-inner"><div class="flashcard-face flashcard-front" id="flashFront"></div><div class="flashcard-face flashcard-back" id="flashBack"></div></div></div>
+    <div class="row center"><button class="btn blue" id="flashPrev">⬅ Prev</button><b id="flashCounter">1 / 1</b><button class="btn blue" id="flashNext">Next ➡</button></div>
+    <button class="btn purple" id="flashShuffle">🔀 Shuffle deck</button>
+  </div></div></section>
+
+<section class="section" id="quiz"><div class="card-panel"><h2>🧠 Quiz Lab</h2><div id="quizRoot"></div></div></section>
+<section class="section" id="tf"><div class="card-panel"><h2>⚡ Fact or Fib</h2><div id="tfRoot"></div></div></section>
+<section class="section" id="blanks"><div class="card-panel"><h2>✏️ Fill In the Missing Words</h2><div id="blanksRoot"></div></div></section>
+<section class="section" id="explain"><div class="card-panel"><h2>✍️ Explain It (short answer)</h2><div id="explainRoot"></div></div></section>
+<section class="section" id="match"><div class="card-panel"><h2>🔗 Matching</h2><div id="matchRoot"></div></div></section>
+<section class="section" id="sequence"><div class="card-panel"><h2>🔢 Put It in Order</h2><div id="seqRoot"></div></div></section>
+<section class="section" id="memory"><div class="card-panel"><h2>🧩 Memory Match</h2><div id="memRoot"></div></div></section>
+<section class="section" id="mock"><div class="card-panel"><h2>📝 Mock District Exam</h2><div id="mockRoot"></div></div></section>
+<section class="section" id="review"><div class="card-panel"><h2>🔁 Mistake Review</h2><div id="reviewRoot"></div><div class="row"><button class="btn ghost small" id="resetBtn">Reset all progress</button></div></div></section>
+
+</main>
+<footer>Made with 🦴 for a curious young scientist. Progress is saved in this browser only. Practice questions are original; the "My School Questions" set follows the Unit 2 (4d and 4e) practice sheet.</footer>
+<script>
+/* ===== QUESTION BANK =====
+   Q(cat, level, question, [correct answers FIRST, then wrong ones], why, {n:#correct, stim:html})
+   Options are shuffled when shown. */
+let QID = 0; const QS = [];
+function Q(cat, lvl, q, opts, why, o) {
+  o = o || {};
+  QS.push({ id: ++QID, cat: cat, also: o.also || '', lvl: lvl, q: q, opts: opts, n: o.n || 1, why: why, stim: o.stim || '', subj: (cat.indexOf('fossil') === 0) ? 'F' : 'H' });
+}
+const W = 'Warm-up', A = 'On-level', S = 'Stretch';
+
+/* ---------- FOSSIL BASICS ---------- */
+Q('fossil-basics', W, 'What is a fossil?', ['The preserved remains or traces of a living thing from long ago', 'A rock shaped like a bone', 'A plant that lives today', 'A tool made by scientists'], 'A fossil is the preserved remains OR traces of an organism from the past.');
+Q('fossil-basics', W, 'An organism is...', ['any living thing, like a plant or an animal', 'only an animal', 'only a dinosaur', 'a kind of rock'], 'Plants, animals and other living things are all organisms.');
+Q('fossil-basics', W, 'Why do scientists call fossils "evidence"?', ['They give clues about living things from long ago', 'They are used to build houses', 'They tell us tomorrow\'s weather', 'They are only for decoration'], 'Evidence is information that helps you figure something out. Fossils are clues about the past.');
+Q('fossil-basics', W, 'Which one is a TRACE of past life?', ['A dinosaur footprint hardened in stone', 'A smooth river pebble', 'A shiny gem', 'A flower growing today'], 'Traces are signs an organism left behind, such as footprints. Remains are parts of the organism.');
+Q('fossil-basics', W, 'Pick TWO things fossils can tell scientists.', ['What kinds of organisms lived long ago', 'What environment an organism lived in', 'The organism\'s favorite color', 'What the organism\'s name was'], 'Fossils show what lived long ago and the kind of place it lived in. They can also hint at diet.', { n: 2 });
+Q('fossil-basics', W, 'What does PHYSICAL EVIDENCE mean?', ['Real proof you can see or touch', 'A guess about something', 'A story someone tells', 'A song about science'], 'Physical evidence is real, touchable proof, like a fossil you can hold and examine.');
+Q('fossil-basics', W, 'What is a MODEL in science?', ['Something made to represent and explain a real thing or process', 'The real fossil itself', 'A living organism', 'A kind of rock'], 'A model is a stand-in that helps us understand something too big, too slow, or too far away to watch.');
+Q('fossil-basics', A, 'A scientist who studies fossils to learn about life long ago is called a...', ['paleontologist', 'meteorologist', 'astronomer', 'librarian'], 'Paleontologists dig up and study fossils. Meteorologists study weather.');
+Q('fossil-basics', A, 'Fossils show that living things have ______ over millions of years.', ['changed (evolved)', 'stayed exactly the same', 'become smaller', 'stopped needing food'], 'Comparing old fossils with living things shows how organisms change over time.');
+Q('fossil-basics', A, 'What does EXTINCT mean?', ['No more of that kind of living thing are alive on Earth', 'The animal is sleeping for winter', 'The animal moved to a warmer place', 'The animal is very small'], 'Dinosaurs are extinct. We only know about them from fossils.');
+Q('fossil-basics', A, 'Which parts of an animal are MOST likely to become fossils?', ['Hard parts like bones, teeth, and shells', 'Soft parts like skin and muscle', 'Fur and feathers', 'Eyes and tongue'], 'Soft parts decay quickly. Hard parts last long enough to be buried and turn to stone.');
+Q('fossil-basics', A, 'Where are most fossils found?', ['In layers of rock that were once mud and sand', 'Floating in the sky', 'Inside modern living animals', 'Only in people\'s gardens'], 'Fossils form when sediment (mud and sand) buries an organism and later hardens into rock.');
+Q('fossil-basics', S, 'Why can a fossil teach us about an animal even if the animal is extinct?', ['The fossil is physical evidence of what the animal looked like and where it lived', 'Extinct animals come back to explain', 'Fossils can talk', 'Fossils are always alive'], 'Even when no living example remains, the fossil is real evidence we can study.');
+Q('fossil-basics', S, 'Which sentence uses the science word "evidence" correctly?', ['The fossil is evidence that this area was once under water.', 'I have evidence that pizza is yummy because I said so.', 'Evidence means a guess with no clues.', 'Evidence is the same as a rock.'], 'Evidence supports an idea with real facts, such as clam fossils showing there was once water.');
+
+/* ---------- FOSSIL CLUES (environment, diet, comparing) ---------- */
+Q('fossil-clues', W, 'A fossil of a clam is found. Where did the clam most likely live?', ['In water, like an ocean or lake', 'In a desert', 'On a mountaintop', 'In a tree'], 'Clams, fish, and other mollusks live in water, so their fossils show a water environment.');
+Q('fossil-clues', W, 'An animal fossil has sharp, pointed teeth. What did it most likely eat?', ['Other animals (carnivore)', 'Only plants (herbivore)', 'Only rocks', 'Nothing'], 'Sharp, pointy teeth tear meat. That makes the animal a carnivore.');
+Q('fossil-clues', W, 'An animal fossil has flat teeth. What did it most likely eat?', ['Plants (herbivore)', 'Only meat', 'Metal', 'Only water'], 'Flat teeth grind plants. That makes the animal a herbivore.');
+Q('fossil-clues', W, 'An animal had BOTH sharp teeth and flat teeth. It was most likely a(n)...', ['omnivore', 'herbivore', 'carnivore', 'decomposer only'], 'Omnivores eat both plants and animals, so they need both kinds of teeth.');
+Q('fossil-clues', W, 'Which word means "plant-eater"?', ['Herbivore', 'Carnivore', 'Omnivore', 'Organism'], 'Herb = plant. Herbivore = plant-eater.');
+Q('fossil-clues', W, 'Which word means "meat-eater"?', ['Carnivore', 'Herbivore', 'Omnivore', 'Fossil'], 'Carni = meat. Carnivore = meat-eater.');
+Q('fossil-clues', A, 'A fish fossil is found in the middle of a dry desert today. What can scientists infer?', ['The desert area was once covered by water', 'Fish can live in sand', 'The fish walked there', 'Nothing can be learned'], 'Fish need water, so that place must have had water long ago.');
+Q('fossil-clues', A, 'Seashell fossils are found high on a mountain. What is the BEST explanation?', ['The land was once under the ocean and was pushed up over a very long time', 'Shells can climb mountains', 'People threw them there yesterday', 'Mountains make shells'], 'Land can slowly rise. Shell fossils on a mountain show the place used to be underwater.');
+Q('fossil-clues', A, 'Fossils of a fish and a palm tree are found together in a cold mountain area today. What does this suggest?', ['The area was once warm, like near a warm ocean', 'The area was always cold', 'Palm trees grow best in snow', 'Fish live on mountains now'], 'Palm trees and many fish need warm places, so the climate must have been warm long ago.');
+Q('fossil-clues', A, 'A fossil has long, flat teeth and was found next to fossil ferns. What can we infer about the animal?', ['It ate plants', 'It ate only meat', 'It lived in the ocean only', 'It could not have eaten anything'], 'Flat teeth = plant-eater. Fossil plants nearby give extra supporting clues.');
+Q('fossil-clues', A, 'A fossil has legs and bones for walking. Where did this animal most likely live?', ['On land', 'Only in the deep ocean', 'Only in the air', 'Inside a rock'], 'Legs for walking are a clue the animal lived on land (or on land and in water).');
+Q('fossil-clues', A, 'Which is the BEST clue that a fossil animal was a carnivore?', ['Sharp, pointed teeth', 'It was found in sand', 'It is very old', 'It has a long name'], 'Teeth are the best diet clue. Sharp teeth cut and tear meat.');
+Q('fossil-clues', S, 'Scientists find fossil leaves from big tropical plants in a place that is now cold and icy. What is the strongest conclusion?', ['The climate there has changed from warm to cold', 'The leaves blew in from far away yesterday', 'Tropical plants love ice', 'The leaves are not evidence'], 'Evidence from fossils can show how an environment changed over a long time.');
+Q('fossil-clues', S, 'A fossil shows a fern leaf that looks almost the same as a fern growing today. What does this tell us?', ['Some living things have changed very little over time', 'Ferns are extinct', 'The fern is not a plant', 'Fossils are always different from living things'], 'Comparing fossils to living things shows similarities and differences.');
+Q('fossil-clues', S, 'A fossil animal has teeth that look very different from any animal alive today. What can scientists say?', ['It may be an extinct organism with a different body from living animals', 'It is exactly like a modern dog', 'It cannot be a fossil', 'It has no diet'], 'Some fossils show organisms that no longer exist, so they look different from living things.');
+Q('fossil-clues', S, 'Which question helps decide if a fossil animal was a herbivore or a carnivore?', ['What do its teeth look like?', 'How old is the rock?', 'What color was it?', 'How big is the museum?'], 'Teeth shape is the key diet clue.');
+Q('fossil-clues', S, 'Pick TWO clues that show a fossil organism lived in water.', ['The fossil is a clam or snail-like shell', 'The fossil is a fish skeleton', 'The fossil has sharp teeth', 'The fossil is very old'], 'Clams and fish live in water. Sharp teeth tell about diet, not water. Age tells nothing about place.', { n: 2 });
+
+/* ---------- HOW FOSSILS FORM ---------- */
+Q('fossil-process', W, 'What is fossilization?', ['The slow process of a once-living thing turning into a fossil', 'Instantly turning into gold', 'A type of volcano', 'A kind of weather'], 'Fossilization takes a very long time and happens rarely.');
+Q('fossil-process', W, 'What happens FIRST in making a fossil?', ['The organism dies', 'A scientist finds the fossil', 'The sediment turns into rock', 'Minerals fill the bones'], 'Step 1: The organism dies.');
+Q('fossil-process', W, 'After an organism dies and is buried, what covers it?', ['Mud, silt, or sand (sediment)', 'Snow only', 'Fresh grass', 'Plastic'], 'Sediment buries the organism and protects it from being eaten or washed away.');
+Q('fossil-process', W, 'What turns the sediment around a fossil into rock?', ['A very long time and pressure', 'A few minutes', 'A quick rainstorm', 'Wind only'], 'It takes thousands to millions of years for sediment to harden into rock.');
+Q('fossil-process', W, 'Why do most living things NOT become fossils?', ['They decay (rot) or get eaten before they can be buried', 'They are too colorful', 'There is not enough air', 'Scientists stop it'], 'Most organisms decay away before fossilization can happen. That is why fossils are rare.');
+Q('fossil-process', A, 'During fossilization, what seeps into the spaces and replaces the bones?', ['Minerals', 'Air', 'Sunshine', 'Leaves'], 'Minerals in the water fill the spaces and slowly turn the bone to stone.');
+Q('fossil-process', A, 'Which list shows the steps in the CORRECT order?', ['Dies → buried in sediment → minerals replace bones → sediment becomes rock → discovered', 'Dies → discovered → buried → minerals → rock', 'Buried → dies → rock → discovered → minerals', 'Rock → dies → buried → minerals → discovered'], 'Think: die, bury, replace, harden, find.');
+Q('fossil-process', A, 'What is the LAST step in the story of a fossil?', ['A scientist discovers it', 'The animal is born', 'It gets buried', 'It decays'], 'After millions of years, erosion or digging can uncover it so someone can discover it.');
+Q('fossil-process', A, 'What is a MOLD fossil?', ['An empty space shaped like the organism, left after it decayed', 'A living plant', 'A fossil made of plastic', 'A very large bone'], 'The organism decays and leaves an empty hollow in the rock shaped just like it.');
+Q('fossil-process', A, 'What is a CAST fossil?', ['A stone copy formed when minerals fill an empty mold', 'A cave painting', 'A living shell', 'A fossil that can move'], 'Mold = the empty hollow. Cast = the stone copy that fills it.');
+Q('fossil-process', A, 'A leaf is pressed into soft mud and leaves its shape after it rots away. This kind of fossil is an...', ['imprint (print of the leaf)', 'living leaf', 'amber insect', 'chunk of bone'], 'Imprints show the outline or shape pressed into mud that later hardened.');
+Q('fossil-process', A, 'An insect is trapped in sticky tree sap that hardens over time. What fossil is this?', ['Amber', 'A cast of a shell', 'A footprint', 'A seashell'], 'Amber is hardened tree sap. It can preserve insects almost perfectly.');
+Q('fossil-process', A, 'A footprint hardened in rock is called a...', ['trace fossil', 'body fossil of the bones', 'living fossil', 'sedimentary river'], 'Trace fossils show what an animal DID (walk, dig, nest) rather than its body.');
+Q('fossil-process', S, 'Why does quick burial help an organism become a fossil?', ['It protects the body from being eaten, broken, or decayed', 'It makes the organism grow bigger', 'It makes the rock colorful', 'It gives the organism food'], 'Fast burial protects the organism so there is time for minerals to replace the hard parts.');
+Q('fossil-process', S, 'Why are fossils usually found in layers of rock that were once mud, sand, or silt?', ['Sediment can bury organisms gently and then harden into rock', 'Mud is a magic fossil maker', 'Lava is always cooler', 'Fossils only form in the desert'], 'Hot lava would destroy an organism. Gentle sediment layers protect it.');
+Q('fossil-process', S, 'Which place would be BEST for a fish to become a fossil?', ['The bottom of a muddy lake where silt quickly covers it', 'On a sunny sidewalk', 'In a busy forest floor where animals scavenge', 'High in a tree'], 'Quick burial in mud protects the fish from scavengers and decay.');
+Q('fossil-process', S, 'Fossilization is rare. Which sentence BEST explains the rarity?', ['Special conditions like fast burial and minerals are needed, and they do not happen often', 'There are no animals to become fossils', 'Fossils are made by people', 'Rocks cannot hold fossils'], 'Many conditions must be just right, which is why only a tiny number of organisms become fossils.');
+
+/* ---------- MODELS & EVIDENCE ---------- */
+Q('fossil-process', A, 'Erik presses a leaf into play dough, removes it, and buries the dough. Carol presses a leaf into clay, removes it, and pours glue into the shape. Whose model is BETTER at showing a fossil forming?', ['Carol, because the glue acts like minerals filling the space', 'Erik, because burying things always makes fossils', 'Erik, because play dough is soft', 'Carol, because clay is colorful'], 'Fossils form when minerals fill a space. Carol\'s glue models that step.');
+Q('fossil-process', S, 'In a classroom model, a shell is pressed into clay and plaster is poured in. What does the PLASTER stand for?', ['Minerals filling the empty space', 'The animal\'s teeth', 'A scientist\'s tool', 'The sun'], 'The clay shell print is like the mold. Plaster is like minerals that harden into a cast.');
+Q('fossil-process', S, 'What is ONE limit of a fossil model made in class?', ['It happens in minutes, but real fossils take thousands or millions of years', 'It is made of real minerals only', 'It proves fossils are fake', 'It is bigger than Earth'], 'Models help us understand a process but cannot show everything exactly.');
+
+/* ---------- HABITAT FEATURES ---------- */
+Q('habitat-features', W, 'What is a habitat?', ['The natural home where an organism lives', 'A kind of rock', 'A type of weather', 'A zoo cage'], 'A habitat gives an organism what it needs to survive.');
+Q('habitat-features', W, 'Which list has the five survival needs?', ['Food, water, air, shelter, protection', 'Toys, water, air, shelter, food', 'Sun, snow, wind, rain, soil', 'Food, rocks, sand, shade, mud'], 'Food, water, air, shelter, protection.');
+Q('habitat-features', W, 'What does the word THRIVE mean?', ['To grow and live very well', 'To sleep all winter', 'To move away', 'To disappear'], 'Organisms thrive when a habitat meets all their needs.');
+Q('habitat-features', W, 'Which Georgia habitat has rugged ridges, waterfalls, and lots of rain?', ['Mountain', 'Coast', 'Marsh', 'Atlantic Ocean'], 'Rugged and wet and high: mountains.');
+Q('habitat-features', W, 'Which Georgia habitat is in central Georgia with rolling hills and red clay soil?', ['Piedmont', 'Coast', 'Mountain', 'Swamp'], 'Piedmont = the middle of Georgia, rolling hills, red clay.');
+Q('habitat-features', W, 'Which habitat is low land that is often covered with water?', ['Marsh or swamp', 'Mountain', 'Piedmont', 'Desert'], 'Marshes and swamps are low, wet and often flooded.');
+Q('habitat-features', W, 'Which habitat has sandy beaches and barrier islands?', ['Coast', 'Mountain', 'Piedmont', 'Swamp only'], 'Beaches and barrier islands are on the Georgia coast.');
+Q('habitat-features', W, 'Which habitat is made of open salt water?', ['Atlantic Ocean', 'Piedmont', 'Mountain', 'Marsh grass only'], 'The Atlantic Ocean is salt water off Georgia\'s southeast coast.');
+Q('habitat-features', W, 'Which is an animal that lives in a Georgia swamp?', ['Alligator', 'Black bear', 'Right whale', 'Brown thrasher'], 'Alligators live in warm, wet, muddy places.');
+Q('habitat-features', A, 'Which TWO plants grow in Georgia\'s mountains?', ['Maple', 'Pine', 'Palm tree', 'Pitcher plant'], 'Maple and pine grow well in cool, rainy mountains. Palms need warmth. Pitcher plants need warm, wet bogs.', { n: 2 });
+Q('habitat-features', A, 'Which animal is found in the Piedmont?', ['Brown thrasher', 'Right whale', 'Sea star', 'Ghost crab'], 'Brown thrashers live in shrubs and neighborhoods, like in the Piedmont.');
+Q('habitat-features', A, 'Which animal lives in the Atlantic Ocean?', ['Sea turtle', 'Black bear', 'Rattlesnake', 'Gopher tortoise'], 'Sea turtles swim in the ocean.');
+Q('habitat-features', A, 'Which organism is a plant of the coast?', ['Palm or magnolia tree', 'Maple tree', 'Black bear', 'Trout'], 'Palm trees and magnolias like the warm coast.');
+Q('habitat-features', A, 'Which one is a plant of the Atlantic Ocean?', ['Seaweed or seagrass', 'Dogwood', 'Cypress', 'Maple'], 'Seaweed, seagrass and algae live in saltwater.');
+Q('habitat-features', A, 'How are the mountains different from the Georgia coast?', ['The mountains are higher and cooler, and the coast is flat with sandy beaches', 'They are exactly the same', 'The coast is colder than the mountains', 'The mountains have salt water'], 'Elevation matters. Higher places are cooler.');
+Q('habitat-features', A, 'What does ELEVATION mean?', ['How high land is above sea level', 'How hot something is', 'How much water is there', 'The size of an animal'], 'Mountains have high elevation, and the coast has low elevation.');
+Q('habitat-features', A, 'Which Georgia region has thick red clay soil, lakes, and rivers?', ['Piedmont', 'Atlantic Ocean', 'Barrier islands', 'Mountains'], 'Clay soil + central Georgia = Piedmont.');
+Q('habitat-features', S, 'Which clue BEST proves a habitat is a swamp and not the Piedmont?', ['The low land is covered with water much of the year', 'There are birds', 'It is in Georgia', 'It has air'], 'Use a specific clue, not one that fits every habitat.');
+Q('habitat-features', S, 'Why is "it has animals" a weak clue for naming a habitat?', ['Every habitat has animals', 'Only the Piedmont has animals', 'Animals do not live in habitats', 'Animals prove it is the ocean'], 'A good clue must help tell habitats apart.');
+Q('habitat-features', S, 'A habitat has sand, salty spray and barrier islands. Which habitat is it?', ['Coast', 'Mountain', 'Piedmont', 'Swamp'], 'Salt spray and barrier islands point to the coast.');
+Q('habitat-features', S, 'A habitat provides food and water but NO safe place to hide or nest. Does it fully meet an organism\'s needs?', ['No, because shelter and protection are also needed', 'Yes, because food and water are all that matter', 'Yes, because organisms never need shelter', 'No, because it has no clay'], 'All five needs must be met for an organism to thrive.');
+
+/* ---------- ADAPTATIONS ---------- */
+Q('adaptations', W, 'What is an adaptation?', ['A body part or behavior that helps an organism survive', 'A kind of storm', 'A type of soil', 'A kind of map'], 'Adaptations are features or behaviors that help survival.');
+Q('adaptations', W, 'How do webbed feet help a duck?', ['They help it swim', 'They help it climb trees', 'They help it dig tunnels', 'They help it sleep'], 'Webbing pushes more water, so swimming is easier.');
+Q('adaptations', W, 'What is hibernation?', ['A deep sleep during cold months when food is scarce', 'Flying south for winter', 'Changing color', 'Building a nest'], 'Hibernation = sleep. Black bears do this.');
+Q('adaptations', W, 'What is migration?', ['Moving to another place when conditions change', 'Sleeping all winter', 'Looking like another animal', 'Growing waxy leaves'], 'Migration = move. Monarch butterflies migrate.');
+Q('adaptations', W, 'Camouflage helps an animal to...', ['blend in with its surroundings', 'copy another animal', 'sleep all winter', 'swim faster'], 'Camouflage = blend in.');
+Q('adaptations', W, 'Mimicry means...', ['a harmless animal copies a dangerous one', 'blending into leaves', 'sleeping in winter', 'moving south'], 'Mimicry = copying another organism.');
+Q('adaptations', A, 'Which is a BEHAVIOR adaptation?', ['Migration', 'Webbed feet', 'Waxy leaves', 'Sharp claws'], 'A behavior is something the organism DOES.');
+Q('adaptations', A, 'Which TWO are body (physical) adaptations?', ['Webbed feet', 'Thick waxy leaves', 'Hibernation', 'Migration'], 'Physical adaptations are body parts. Hibernation and migration are behaviors.', { n: 2 });
+Q('adaptations', A, 'Why can thick, waxy leaves help a coastal plant?', ['They help repel salty ocean spray', 'They help the plant swim', 'They help it hibernate', 'They make roots disappear'], 'Salt spray is a coastal problem. Waxy leaves help block it.');
+Q('adaptations', A, 'Why can needle-like leaves help a tree in the mountains?', ['They help hold in water during freezing winters', 'They catch fish', 'They make clay', 'They help the tree migrate'], 'Needles lose less water and handle the cold.');
+Q('adaptations', A, 'Why can a pitcher plant trap insects?', ['The wet soil has few nutrients, and insects give it nutrients', 'It is a bird', 'It wants a pet', 'It hibernates'], 'Trapping insects solves the low-nutrient soil problem.');
+Q('adaptations', A, 'Which plant adaptation BEST helps compete for water?', ['A broad and deep root system', 'Colorful flowers', 'Making fruit', 'A tall trunk'], 'Roots take in water. Broad and deep roots reach more of it.');
+Q('adaptations', A, 'A long-legged wading bird fits best in which habitat?', ['Shallow wetlands or marsh', 'Dry mountain ridge', 'Deep ocean floor', 'A cave'], 'Long legs help it wade in shallow water to catch fish.');
+Q('adaptations', S, 'Webbed feet and a gray, muddy body color help an alligator in different ways. Which pair is correct?', ['Webbed feet help it swim; color helps it hide in murky water', 'Both help it hibernate', 'Both help it fly', 'Both help it make nutrients'], 'Different adaptations solve different problems.');
+Q('adaptations', S, 'A harmless snake has patterns like a dangerous snake. How is this DIFFERENT from camouflage?', ['It copies another organism instead of blending into the background', 'It sleeps in winter', 'It only happens in water', 'It is a plant feature'], 'Mimicry copies another organism. Camouflage hides it in surroundings.');
+Q('adaptations', S, 'Which evidence supports HIBERNATION and not migration?', ['The animal stays in the same area but sleeps deeply all winter', 'The animal flies hundreds of miles south', 'The animal blends with leaves', 'The animal hunts at night'], 'Hibernation = same place, deep sleep. Migration = move.');
+Q('adaptations', S, 'Which sentence BEST explains an adaptation using evidence?', ['Webbed feet push more water, so a duck can swim and find food', 'Ducks have feet', 'Webbed feet are weird', 'Ducks live in Georgia'], 'Strong answers link feature to function to survival.');
+
+/* ---------- WHY ORGANISMS THRIVE (OR NOT) 4d ---------- */
+Q('thrive', W, 'A palm tree is planted in the cold North Georgia mountains. What will most likely happen?', ['It may die because it needs a warmer climate', 'It will thrive because it likes rain', 'It will become a pine tree', 'Nothing will change'], 'One match (rain) is not enough. Temperature matters too.');
+Q('thrive', W, 'Seaweed is moved from the ocean to a freshwater pond. Why will it likely die?', ['Seaweed needs salt water', 'Ponds have no air', 'Seaweed needs mountains', 'Ponds are too bright'], 'Habitat match includes water type.');
+Q('thrive', A, 'A mountain trout is moved to a warm, shallow, muddy swamp pond. Which is the best prediction?', ['It may not survive because it is adapted to cool, fast, clear water', 'It will definitely thrive because it is a fish', 'It will grow legs', 'It will hibernate on land'], 'Fish need the right water temperature and oxygen.');
+Q('thrive', A, 'Mountain laurel grows on rocky forested slopes. Which question is MOST useful before planting it in a marsh?', ['Does the marsh have the rocky, well-drained soil the plant needs?', 'Are there animals in the marsh?', 'Is the marsh in Georgia?', 'Does the marsh have air?'], 'Compare the plant\'s needs with the new habitat.');
+Q('thrive', A, 'A pitcher plant needs wet, muddy ground. Which place would be BEST for it?', ['A swamp', 'A dry, sunny mountain ridge', 'A sandy desert', 'A rocky hilltop'], 'Wet soil and many insects: swamp.');
+Q('thrive', A, 'Which habitat has the right needs for a gopher tortoise (sandy soil for burrows)?', ['Coast', 'Mountain waterfall', 'Marsh water', 'Ocean'], 'Gopher tortoises dig burrows in sandy soil.');
+Q('thrive', A, 'A sea star is taken to a freshwater lake. What is the best prediction?', ['It will not survive because it needs salt water', 'It will thrive because there is water', 'It will migrate', 'It will turn into a fish'], 'Water is not enough. The kind of water matters.');
+Q('thrive', A, 'Why can a frog thrive in a swamp but a mountain bear is not found in a swamp?', ['Each animal\'s adaptations match its own habitat\'s needs', 'Frogs are bigger', 'Bears like water', 'Swamps are cold'], 'Adaptations fit a particular habitat.');
+Q('thrive', A, 'A heron has long legs and a long beak. Why does this help in a marsh?', ['It can wade in shallow water and catch fish', 'It can climb mountains', 'It can dig in dry clay', 'It can swim in salt spray'], 'Features that match the habitat help an organism thrive.');
+Q('thrive', S, 'Two habitats both have plenty of water. Why might a mountain plant still fail in a swamp?', ['Soil, temperature, and root conditions may not match', 'Water is the only thing plants need', 'Swamps have no air', 'Mountain plants cannot live in Georgia'], 'Survival depends on many needs, not just one.');
+Q('thrive', S, 'A student says, "A black bear can live in the ocean because the ocean has food." What is missing from the reasoning?', ['A bear also needs air from land, shelter, and a body made for land', 'Bears are not animals', 'Fish are not food', 'The ocean has no water'], 'All needs must match, not just food.');
+Q('thrive', S, 'A coastal plant with waxy leaves is moved inland where there is no salt spray. What is the BEST statement?', ['The waxy leaves still exist, but their salt-repelling advantage matters less there', 'The leaves vanish at once', 'The plant becomes an animal', 'The leaves prove it is in the ocean'], 'An adaptation is helpful because of a condition. If that changes, the advantage changes.');
+Q('thrive', S, 'Which TWO details would you check to decide if a palm tree could grow in a new place?', ['Temperature in winter', 'Rainfall and soil', 'The name of the town', 'The color of the sky'], 'Check the survival needs and climate conditions.', { n: 2 });
+
+/* ---------- WHEN HABITATS CHANGE 4e ---------- */
+Q('change', W, 'What is deforestation?', ['Clearing a wide area of trees', 'Planting a forest', 'Flooding a pond', 'Moving animals to a zoo'], 'De-forest = remove forest.');
+Q('change', W, 'Pollution gets into a clean pond. What could happen to the fish?', ['They could get sick or die', 'They get bigger', 'They learn to breathe air', 'Nothing ever changes'], 'Pollution makes habitats unsafe.');
+Q('change', W, 'Why is it important to protect habitats?', ['To keep ecosystems balanced and organisms safe', 'To make it look pretty', 'To get more predators', 'So organisms can have fun'], 'Protecting habitats protects food and shelter for living things.');
+Q('change', A, 'A forest is cleared for new stores. Which need is MOST directly lost for many animals?', ['Shelter and protection', 'Air everywhere on Earth', 'Seasons', 'Ocean salt'], 'Trees give shelter and often food.');
+Q('change', A, 'A big flood covers a field. Which animals are in the MOST danger?', ['Animals that nest on the ground', 'Fish', 'Ducks', 'Frogs'], 'Ground nests and burrows can be covered by water.');
+Q('change', A, 'A farmer puts cattle on land with deer and there is not enough grass for both. What may happen to the deer?', ['They may starve or move away', 'They will multiply', 'They will eat the cattle', 'Nothing will happen'], 'Competition for limited food can force animals to move or die.');
+Q('change', A, 'A new road cuts through a forest where turtles cross to find water. What could happen to the turtles?', ['Many may be hurt or lose access to what they need', 'They get stronger', 'They turn into birds', 'There is no effect'], 'Roads break up habitats and make finding food and water harder.');
+Q('change', A, 'A town builds a dam and the river dries up downstream. What happens to fish downstream?', ['They may die or move because they lose their water', 'They will live on land', 'They get more food', 'They hibernate'], 'Fish need water, so losing it is serious.');
+Q('change', A, 'More people use bright lights and loud noise near a forest. What could happen to some animals?', ['Some may leave or have trouble finding food and sleeping', 'They all get better', 'Nothing can change', 'They turn into insects'], 'Human changes can disturb animals.');
+Q('change', A, 'When trees are removed, what usually happens to the animals that need those trees?', ['They move to a new place or their numbers go down', 'They all become fish', 'They hibernate forever', 'They grow wings'], 'Animals that can\'t find what they need leave or die.');
+Q('change', S, 'A development removes trees beside a stream. Which chain of effects is most logical?', ['Less shelter and food, so animals move away or decline, and the community changes', 'More trees grow right away', 'Every animal hibernates', 'The ocean arrives'], 'Cause and effect: removing resources changes who can live there.');
+Q('change', S, 'Why can habitat change affect MIGRATION?', ['If food or shelter along the route disappears, animals may have to change their route', 'Migration is unrelated to food', 'Only soil color controls it', 'Every change causes hibernation'], 'Migrating animals count on certain places for rest and food.');
+Q('change', S, 'Habitat destruction can lead to which result for a species?', ['Endangerment or extinction', 'More competition', 'Better body features', 'A bigger population for sure'], 'If a species loses its habitat and can\'t adapt, it can become endangered or extinct.');
+Q('change', S, 'A pond is polluted by factory chemicals. Which prediction is the MOST scientific?', ['Many organisms may get sick or die, and the habitat may not meet their needs', 'All organisms will love it', 'Only plants matter', 'Pollution improves water'], 'Use cautious, evidence-based predictions.');
+Q('change', S, 'Which action would help protect a habitat?', ['Plant native trees and keep trash out of streams', 'Cut down all the trees', 'Pour chemicals in the pond', 'Build over the marsh'], 'Protecting food, water, and shelter helps organisms thrive.');
+
+/* ---------- HER REAL SCHOOL QUESTIONS (Unit 2: 4d and 4e) - answers from the teacher's key ---------- */
+const ALLI_CHART = '<table class="chart"><tr><th>Organism</th><th>Needs</th></tr><tr><td><b>Alligator</b></td><td>Warm sunny areas to regulate body temperature &bull; Water for swimming and hunting &bull; Plentiful food supply &bull; Muddy area to dig a nest for eggs</td></tr><tr><td><b>Pitcher Plant</b></td><td>Needs warm moist climate &bull; Lives in very wet and muddy areas &bull; Needs plentiful insects in all seasons</td></tr></table>';
+const THRASH_CHART = '<table class="chart"><tr><th>Organism</th><th>Needs</th></tr><tr><td><b>Brown Thrasher</b></td><td>Live in areas with low growth such as shrubs &bull; Lives well in neighborhoods &bull; Lives outside of thick woods</td></tr></table>';
+const R = { cat: 'real' };
+Q('real', A, '<b>4d-1.</b> A student caught a small alligator while on vacation in South Georgia. They would like to take it home to release in Lake Lanier near the Georgia Mountains. Would this be helpful or harmful for the alligator and why?', ['Harmful because the alligator could not survive during the cold winters in North Georgia.', 'Helpful because the alligator could survive anywhere and eat some of the problem pests like rats.', 'Helpful because the alligator can use the muddy area in the mountains for nests.', 'Harmful because the alligator would eat everything and put animals in danger.'], 'The chart says alligators need warm sunny areas. North Georgia winters are too cold.', { stim: ALLI_CHART, also: 'thrive' });
+Q('real', A, '<b>4d-2.</b> A teacher ordered some pitcher plants for the school garden in the Piedmont area of Georgia. The class planted them in August but in October the pitcher plants began to die. What is the best explanation?', ['The climate in the Piedmont was not wet and warm enough.', 'The pitcher plants did not get enough sunlight in the Piedmont.', 'The pitcher plants were too hot in the Piedmont.', 'The climate in the Piedmont was not dry and cold enough.'], 'The chart says pitcher plants need a warm, moist climate and very wet, muddy areas.', { stim: ALLI_CHART, also: 'thrive' });
+Q('real', A, '<b>4d-3.</b> A student went up to the Coastal Plains and collected seaweed from the ocean waters to put in her pond at home in the Piedmont region. The seaweed did not survive in the new pond. What is the best explanation?', ['The seaweed can only survive in saltwater.', 'The seaweed needs a hot climate.', 'The seaweed did not get enough sun.', 'The seaweed needs sandy soil at the bottom of the pond.'], 'Ocean water is salty. A freshwater pond does not match the seaweed\'s needs.', { also: 'thrive' });
+Q('real', A, '<b>4d-4.</b> Crabs have external features and adaptations that help them survive best in an ocean habitat. What would happen to the crab in this picture if it were placed in a mountain habitat?', ['The crab would not likely survive because crabs need humidity and warm temperatures to survive.', 'The crab would not likely survive because crabs live in the water and cannot live without water.', 'The crab would survive because crabs do not have specific needs in order to survive.', 'The crab would survive because there is water near mountain ranges.'], 'This is the answer the teacher\'s key marks: crabs need humidity and warm temperatures. (A mountain is cool and dry compared with an ocean home.)', { stim: '<span class="pic">&#129408; <i>Picture: a spiny crab walking on the rocky ocean floor.</i></span>', also: 'thrive' });
+Q('real', A, '<b>4d-5.</b> Maple and pine trees grow very well in the North Georgia Mountains due to all of the rain the mountains receive. If you planted a palm tree in the mountains, would the tree survive?', ['No, because it needs a warmer climate.', 'Yes, because it will receive a lot of sunlight.', 'Yes, because it will receive a lot of rain.', 'No, because there is too much rain.'], 'Palm trees need a warm climate. The mountains are cooler.', { also: 'thrive' });
+Q('real', A, '<b>4d-6.</b> A student found a brown thrasher and relocated it to the North Georgia Mountains. Would this help the organism to survive?', ['No; the thrasher would thrive best in the Piedmont region.', 'Yes; there are lots of areas with low growth in a mountainous area.', 'Yes; these birds live in thick wooded areas such as mountains.', 'No; the thrasher would thrive best near the Coast Plains.'], 'The chart says brown thrashers live in low shrubs and neighborhoods, outside of thick woods. That matches the Piedmont.', { stim: THRASH_CHART, also: 'thrive' });
+Q('real', A, '<b>4d-7.</b> The pictures show the feet of four different animals. Which animal would be LEAST likely to live in a habitat with a lot of water?', ['Animal Y', 'Animal W', 'Animal X', 'Animal Z'], 'Animal Y has furry paws with sharp claws and no webbing. W and Z have webbed feet for swimming, and X (a reptile foot) works for swimming and crawling.', { stim: '<span class="pic"><b>W</b> = webbed bird foot &nbsp; <b>X</b> = scaly clawed reptile foot &nbsp; <b>Y</b> = furry paw with sharp claws, no webbing &nbsp; <b>Z</b> = webbed toes</span>', also: 'thrive' });
+Q('real', A, '<b>4d-8.</b> Plants compete for many resources, including sunlight and water. Which adaptation of a plant is most likely to help the plant successfully compete for water?', ['a broad and deep root system', 'colorful flowers', 'the ability to produce fruit with seeds', 'a tall stem or trunk'], 'Roots take in water. A broad and deep root system reaches more.', { also: 'thrive' });
+Q('real', A, '<b>4d-9.</b> The first picture shows a wood stork. Wood storks can be found in wetland habitats in Georgia. The second picture shows a coastal habitat. Pick TWO reasons why a wood stork could NOT easily live in a coastal habitat.', ['There are no freshwater fish to eat.', 'There are not many trees to build a nest.', 'There is not enough space to fly.', 'There is no shallow water for wading.', 'There is not enough water to go swimming.'], 'The teacher\'s key marks these two: no freshwater fish to eat and few trees to nest in.', { n: 2, stim: '<span class="pic">&#129721; <i>Wood stork: a tall wading bird of freshwater wetlands. Coastal habitat: sandy beach, salt water, few trees.</i></span>', also: 'thrive' });
+Q('real', A, '<b>4e-1.</b> Which group of living things would be negatively impacted by flooding?', ['Birds that nest on the ground.', 'Fish that live in freshwater.', 'Flying insects that eat leaves.', 'Plants that float on top of the lakes.'], 'Ground nests can be covered by floodwater. Fish and floating plants already live in water.', { also: 'change' });
+Q('real', A, '<b>4e-2.</b> Which of the following is the most likely effect of cutting down the trees in a forest habitat?', ['Animals that cannot find what they need will move to a new location.', 'All of the animals in the forest will die in a short period of time.', 'Many animals will learn to fly in order to reach higher branches.', 'All of the animals will begin to live in burrows underneath the ground.'], 'Animals look for new places when food and shelter are gone. "All" is too extreme.', { also: 'change' });
+Q('real', A, '<b>4e-3.</b> Lily plants grow best in the shade of large trees. What change would have a harmful effect on the lily plant?', ['The trees were all cut down.', 'There was more rainfall.', 'The trees grew more leaves.', 'The clouds blocked the Sun for a few days.'], 'Without the trees, the lilies lose their shade.', { also: 'change' });
+Q('real', A, '<b>4e-4.</b> A farmer bought some land that was full of deer. He fenced the land and brought in some cattle. What might happen to the deer in the habitat?', ['The deer will starve or move because there is not enough grass for both the cattle and deer.', 'Nothing. They will share the grass with the cattle and live in the fenced area.', 'The deer will migrate to another place because they don\'t like cattle.', 'The number of deer will grow because the food is plentiful.'], 'More animals eating the same grass means less food for each.', { also: 'change' });
+Q('real', A, '<b>4e-5.</b> Monarch Butterflies migrate from Mexico to the United States every spring. When the weather gets colder they move back to Mexico to hibernate in the trees. The butterflies need milkweed plants for their food and shelter. If an area of milkweed was removed to make room for a new neighborhood, what might happen to the butterflies?', ['The butterflies will have to adjust their migration path to survive.', 'The butterflies will stay in Mexico all year.', 'The butterflies must find another food source.', 'The butterflies will stop and not migrate north or south.'], 'They need milkweed along the route, so they will have to change where they travel.', { also: 'change' });
+Q('real', A, '<b>4e-6.</b> In the Coastal region of Georgia, there has been an increase in the number of new technologies on boats to find fish. Which of the following would BEST describe an outcome of the new technologies?', ['The population of fish will decrease.', 'The fish will move to another area of the ocean.', 'There will be an increase in the number of fish.', 'Nothing. There will be just as many fish.'], 'Better fish-finding technology means more fish are caught, so the fish population goes down.', { also: 'change' });
+Q('real', A, '<b>4e-7.</b> Why is it important to protect habitats from being manipulated or changed?', ['To ensure a balanced ecosystem.', 'So organisms can have fun.', 'To make the habitat look prettier.', 'To increase the number of predators.'], 'Protecting habitats keeps living things balanced and healthy.', { also: 'change' });
+Q('real', A, '<b>4e-8.</b> What might happen to fish in a pond if the water becomes polluted by chemicals from a nearby factory?', ['They might get sick or even die.', 'They will grow bigger and healthier.', 'They will swim faster to escape from pollution.', 'They will learn to breathe air instead of water.'], 'Pollution makes the water unsafe.', { also: 'change' });
+Q('real', A, '<b>4e-9.</b> What could be a consequence of habitat destruction on a species?', ['Endangerment or extinction of the species.', 'Increased population of the species.', 'Decreased competition for resources.', 'Improved body features of the species.'], 'When a species loses its habitat, its numbers fall. It can become endangered or extinct.', { also: 'change' });
+
+/* ===== FLASHCARDS ===== */
+const FLASH = {
+  fossil: [
+    ['What is a fossil?', 'The preserved remains or traces of animals, plants, or other living things from long ago.'],
+    ['What is an organism?', 'Any living thing: a plant, an animal, or another living thing.'],
+    ['Why do scientists study fossils?', 'Fossils are evidence of past life. They show what lived long ago and how living things changed over time.'],
+    ['What can a fossil tell us besides how an organism looked?', 'The environment where it lived, and sometimes its diet.'],
+    ['A clam, fish, or snail fossil: where did it live?', 'In water, like an ocean or a lake.'],
+    ['Sharp, pointy teeth = ?', 'Carnivore (meat-eater).'],
+    ['Flat teeth = ?', 'Herbivore (plant-eater).'],
+    ['Both sharp and flat teeth = ?', 'Omnivore (eats plants and animals).'],
+    ['What is fossilization?', 'The slow, rare process of a dead organism turning into a fossil.'],
+    ['Why is fossilization rare?', 'Most organisms decay or get eaten before they can be buried and preserved.'],
+    ['What are the 5 steps of fossilization?', '1. Dies  2. Buried in sediment  3. Minerals replace bones  4. Sediment hardens into rock  5. A scientist discovers it.'],
+    ['What is sediment?', 'Mud, silt, and sand that settle in layers and can bury an organism.'],
+    ['What is a mold?', 'An empty space in rock shaped like the organism that decayed.'],
+    ['What is a cast?', 'A stone copy made when minerals fill a mold.'],
+    ['What is a trace fossil?', 'Evidence of what an organism did, like a footprint or burrow.'],
+    ['What is amber?', 'Hardened tree sap that can trap insects.'],
+    ['What does extinct mean?', 'No living members of that kind of organism are left on Earth.'],
+    ['What is a model?', 'Something made to represent a real thing or process so we can understand it.'],
+    ['What is physical evidence?', 'Real proof you can see or touch.'],
+    ['Fish or palm fossils in a cold place: what does it mean?', 'The place was once warm (and a fish fossil also shows there was water).']
+  ],
+  habitat: [
+    ['What is a habitat?', 'The natural home where an organism lives and gets what it needs.'],
+    ['What are the 5 survival needs?', 'Food, water, air, shelter, protection.'],
+    ['Thrive', 'To grow and live very well.'],
+    ['Mountain habitat clues', 'Rugged ridges, valleys, waterfalls, lots of rain, cooler at high elevation.'],
+    ['Mountain plants and animals', 'Maple, laurel, pine; black bear, deer, salamander, trout, woodpecker.'],
+    ['Piedmont habitat clues', 'Central Georgia, rolling hills, red clay soil, lakes and rivers.'],
+    ['Piedmont plants and animals', 'Dogwood, live oak, pine; deer, raccoon, rattlesnake, brown thrasher.'],
+    ['Marsh and swamp clues', 'Low land often covered by water; wet, low-nutrient soil.'],
+    ['Marsh and swamp organisms', 'Marsh grass, cypress, tupelo, pitcher plant; alligator, heron, water moccasin, green tree frog.'],
+    ['Coast clues', 'Sandy beaches, wetlands, barrier islands, salt spray.'],
+    ['Coast organisms', 'Longleaf pine, live oak with Spanish moss, magnolia, palm; seagull, ghost crab, gopher tortoise.'],
+    ['Atlantic Ocean clues', 'Open salt water off Georgia\'s southeast coast.'],
+    ['Atlantic Ocean organisms', 'Seaweed, seagrass, algae; shrimp, sea turtle, sea star, lobster, right whale.'],
+    ['Elevation', 'How high the land is above sea level.'],
+    ['Adaptation', 'A body part or behavior that helps an organism survive.'],
+    ['Hibernation', 'Deep sleep during cold months when food is hard to find.'],
+    ['Migration', 'Moving to another place when conditions or food change.'],
+    ['Camouflage', 'Blending in with surroundings.'],
+    ['Mimicry', 'Copying the look of another organism for protection.'],
+    ['Webbed feet help ___', 'swim in water.'],
+    ['Thick, waxy leaves help ___', 'repel salty ocean spray (coast).'],
+    ['Needle-like leaves help ___', 'hold in water in freezing winters (mountains).'],
+    ['Why do pitcher plants trap insects?', 'Their wet soil has few nutrients, and insects supply them.'],
+    ['Broad, deep roots help a plant ___', 'compete for water.'],
+    ['Why can\'t a palm tree live in the mountains?', 'It needs a warmer climate. The mountains are too cold.'],
+    ['Why can\'t seaweed live in a freshwater pond?', 'It needs salt water.'],
+    ['Why can\'t an alligator live in the North Georgia mountains?', 'Winters are too cold. It needs warm, sunny areas.'],
+    ['Which animal could NOT live in water: webbed feet or sharp claws with no webbing?', 'The one with sharp claws and no webbing.'],
+    ['Deforestation', 'Clearing a wide area of trees.'],
+    ['What happens when trees are cut down?', 'Animals that cannot find food and shelter move away or their numbers drop.'],
+    ['Why protect habitats?', 'To keep ecosystems balanced and organisms safe.'],
+    ['What does pollution do to a pond?', 'Fish and other organisms may get sick or die.'],
+    ['Result of habitat destruction on a species', 'Endangerment or extinction.'],
+    ['Flooding hurts who?', 'Organisms like ground-nesting birds that can\'t handle water.'],
+    ['Monarchs and milkweed', 'Monarchs need milkweed. If it is removed, they must change their migration path.'],
+    ['Cattle share land with deer: result?', 'Less grass, so the deer may starve or move.']
+  ]
+};
+
+/* ===== TRUE / FALSE ("Fact or Fib") ===== */
+const TF = [
+  ['A fossil can be a footprint.', true, 'Footprints are trace fossils.'],
+  ['Most living things become fossils.', false, 'Fossilization is rare. Most things decay first.'],
+  ['Sharp teeth usually mean a carnivore.', true, 'Sharp teeth tear meat.'],
+  ['Flat teeth usually mean a carnivore.', false, 'Flat teeth grind plants (herbivore).'],
+  ['A clam fossil can show that water was once in the area.', true, 'Clams live in water.'],
+  ['Fossilization happens in just a few days.', false, 'It takes a very long time.'],
+  ['Minerals can replace bones during fossilization.', true, 'Minerals fill the spaces and turn bone to stone.'],
+  ['A mold is a stone copy.', false, 'A mold is the empty space. The stone copy is a cast.'],
+  ['Amber is hardened tree sap.', true, 'It can trap insects.'],
+  ['A model is exactly the same as the real thing.', false, 'A model only represents something.'],
+  ['Fossils are evidence of past life.', true, 'They are clues about long ago.'],
+  ['Dinosaurs are extinct.', true, 'The big dinosaurs from long ago are gone. We know them from fossils.'],
+  ['A palm tree would thrive in the cold mountains.', false, 'It needs a warmer climate.'],
+  ['Seaweed can live in a freshwater pond.', false, 'It needs salt water.'],
+  ['Hibernation is deep sleep in cold months.', true, 'Black bears do this.'],
+  ['Migration means moving to another place.', true, 'Monarchs migrate.'],
+  ['Camouflage means copying another animal.', false, 'That is mimicry. Camouflage is blending in.'],
+  ['The Piedmont is in central Georgia.', true, 'It lies between the mountains and the coastal plain.'],
+  ['The coast has sandy beaches and barrier islands.', true, 'Yes.'],
+  ['Maple trees grow best on the Georgia coast.', false, 'Maple grows in the mountains.'],
+  ['Pitcher plants trap insects to get nutrients.', true, 'Their soil has few nutrients.'],
+  ['An alligator needs warm sunny places.', true, 'It controls body temperature with the sun.'],
+  ['Cutting down trees may force animals to move.', true, 'They lose shelter and food.'],
+  ['Pollution can make fish sick.', true, 'Polluted water is unsafe.'],
+  ['Flooding can hurt ground-nesting birds.', true, 'Nests can be covered by water.'],
+  ['Protecting habitats helps keep ecosystems balanced.', true, 'Yes.'],
+  ['All habitats have the same survival needs met in the same way.', false, 'Each habitat meets different needs.'],
+  ['A habitat with food and water but no shelter fully meets an animal\'s needs.', false, 'Shelter and protection are needed too.'],
+  ['Webbed feet help animals swim.', true, 'They push more water.'],
+  ['Habitat destruction can lead to extinction.', true, 'If animals cannot survive without it.'],
+  ['"It has animals" is a strong clue to name a habitat.', false, 'Every habitat has animals.'],
+  ['Fossils of fish found on a dry desert show the area was once wet.', true, 'Fish need water.'],
+  ['A broad, deep root system helps a plant get water.', true, 'More roots can reach more water.'],
+  ['Soft parts of animals fossilize more often than bones.', false, 'Hard parts last longer.']
+];
+
+/* ===== FILL-IN-THE-BLANK (short answer). answers = accepted typed words ===== */
+const FILLS = {
+  'Fossil Round A': [
+    ['A ______ is the preserved remains or traces of a living thing from long ago.', ['fossil']],
+    ['Fossils are ______ of past life, like clues in a mystery.', ['evidence', 'proof']],
+    ['The rare process of becoming a fossil is called ______.', ['fossilization']],
+    ['An organism with sharp, pointy teeth is probably a ______.', ['carnivore']],
+    ['An organism with flat teeth is probably a ______.', ['herbivore']],
+    ['An organism with both kinds of teeth is an ______.', ['omnivore']],
+    ['A clam fossil shows that the area was once covered by ______.', ['water']],
+    ['Most organisms ______ before they can become fossils.', ['decay', 'rot']]
+  ],
+  'Fossil Round B': [
+    ['Mud, silt and sand that settle in layers are called ______.', ['sediment']],
+    ['______ seep in and replace the bones with stone.', ['minerals', 'mineral']],
+    ['An empty space left in rock by a decayed organism is a ______.', ['mold']],
+    ['A stone copy formed when minerals fill a mold is a ______.', ['cast']],
+    ['A footprint hardened in rock is a ______ fossil.', ['trace']],
+    ['Hardened tree sap that traps insects is called ______.', ['amber']],
+    ['If no living members of a kind are left on Earth, it is ______.', ['extinct']],
+    ['A ______ is something made to show how a real thing or process works.', ['model']]
+  ],
+  'Habitat Round A': [
+    ['A ______ is the natural home where an organism lives.', ['habitat']],
+    ['The five survival needs are food, water, air, shelter, and ______.', ['protection']],
+    ['The ______ is the habitat in central Georgia with rolling hills and red clay.', ['piedmont']],
+    ['Maple, laurel, and pine are plants of the ______ habitat.', ['mountain', 'mountains']],
+    ['A ______ or swamp is low land that is often covered with water.', ['marsh']],
+    ['The coast has sandy beaches and ______ islands.', ['barrier']],
+    ['The Atlantic Ocean is made of ______ water.', ['salt', 'salty', 'saltwater']],
+    ['To ______ means to grow and live very well in a habitat.', ['thrive']]
+  ],
+  'Habitat Round B': [
+    ['A body part or behavior that helps an organism survive is an ______.', ['adaptation']],
+    ['A deep sleep during winter is called ______.', ['hibernation']],
+    ['Moving to another place when conditions change is called ______.', ['migration']],
+    ['Blending into surroundings is called ______.', ['camouflage']],
+    ['Copying how another organism looks is called ______.', ['mimicry']],
+    ['Clearing a wide area of trees is called ______.', ['deforestation']],
+    ['Pitcher plants trap ______ to get nutrients.', ['insects', 'bugs']],
+    ['A palm tree needs a ______ climate, so it cannot live in the cold mountains.', ['warmer', 'warm', 'hot']]
+  ]
+};
+
+/* ===== EXPLAIN-IT (short answer) ===== keywords: each group needs one hit ===== */
+const EXPLAIN = [
+  { q: 'A student wants to put a palm tree in the North Georgia mountains. Will it survive? Explain why or why not.',
+    frame: 'No, because the palm tree needs ______, but the mountains are ______.',
+    model: 'No. A palm tree needs a warm climate, but the mountains are cold, so it would not survive.',
+    groups: [['no/not/won\'t/wont/die/cannot/can\'t/cant', /\b(no|not|won'?t|die|dies|cannot|can'?t|cant)\b/i], ['warm/warmer/hot', /warm|hot|heat/i], ['cold/cool/winter/freez', /cold|cool|winter|freez/i]] },
+  { q: 'Seaweed from the ocean is put in a freshwater pond. Explain what will happen and why.',
+    frame: 'The seaweed will ______ because it needs ______ water.',
+    model: 'The seaweed will die because it needs salt water, and a pond has fresh water.',
+    groups: [['die/not survive/not live', /die|not surviv|won'?t surviv|not live|can'?t surviv|cannot surviv|not thrive/i], ['salt', /salt/i], ['fresh/pond', /fresh|pond/i]] },
+  { q: 'Why does a pitcher plant trap insects?',
+    frame: 'A pitcher plant traps insects because its soil has ______.',
+    model: 'The wet soil has few nutrients, so the pitcher plant traps insects to get the nutrients it needs.',
+    groups: [['nutrient/food', /nutrient|food|eat/i], ['soil/wet/muddy', /soil|wet|mud|bog|swamp/i], ['insect/bug', /insect|bug|fly|flies/i]] },
+  { q: 'What happens to animals when trees in a forest are cut down?',
+    frame: 'When trees are cut down, animals lose ______ and may ______.',
+    model: 'The animals lose their food and shelter, so they may move to a new place or their numbers may go down.',
+    groups: [['lose food/shelter/home', /shelter|food|home|hide|hiding|protection/i], ['move/leave/die/decline', /move|leave|migrat|die|decline|fewer|new place|new home/i]] },
+  { q: 'Explain how a duck\'s webbed feet help it survive.',
+    frame: 'Webbed feet help a duck ______, which helps it ______.',
+    model: 'Webbed feet push more water, so the duck can swim to find food and escape danger.',
+    groups: [['swim/paddle/water', /swim|paddl|water|push/i], ['food/escape/survive/move', /food|escape|surviv|move|eat|catch|fish|danger|predator/i]] },
+  { q: 'Why can a heron live in a marsh but not on a dry mountain ridge?',
+    frame: 'A heron has ______ that help it ______ in shallow water, which a dry ridge does not have.',
+    model: 'A heron has long legs and a long beak to wade in shallow water and catch fish. A dry mountain ridge has no shallow water or fish for it.',
+    groups: [['long legs/beak/wade', /long|leg|beak|wade|wading/i], ['water/fish', /water|fish|wet/i], ['mountain/ridge/dry', /mountain|ridge|dry|no water|not have/i]] },
+  { q: 'A fossil of a fish is found in a dry desert. What does this tell scientists about that place long ago?',
+    frame: 'The desert was once ______ because fish need ______.',
+    model: 'The desert was once covered by water because fish need water to live.',
+    groups: [['water/ocean/lake/sea', /water|ocean|lake|sea|river/i], ['once/long ago/before/used to', /once|long ago|before|used to|was|past/i]] },
+  { q: 'A fossil animal has sharp, pointed teeth. What did it probably eat and how do you know?',
+    frame: 'It was a ______ because its teeth were ______.',
+    model: 'It was a carnivore because sharp, pointed teeth are for tearing meat.',
+    groups: [['carnivore/meat/animals', /carnivor|meat|other animals|animals/i], ['sharp/pointed/pointy', /sharp|point/i]] },
+  { q: 'Put these in your own words: Why do most living things NOT become fossils?',
+    frame: 'Most living things ______ before they can be ______.',
+    model: 'Most living things decay or are eaten before they can be buried in sediment and turned into fossils.',
+    groups: [['decay/rot/eaten/destroyed', /decay|rot|eaten|eat|destroy|break|wash/i], ['buried/sediment/mud/preserved', /buri|sediment|mud|silt|sand|preserv|fossil/i]] },
+  { q: 'A farmer fences land with deer and adds cattle. What might happen to the deer? Explain.',
+    frame: 'The deer might ______ because there is not enough ______ for both.',
+    model: 'The deer might starve or move away because there is not enough grass for both the deer and the cattle.',
+    groups: [['starve/move/leave/die', /starv|move|leave|die|migrat|hungry/i], ['grass/food/plants', /grass|food|plant|eat/i], ['cattle/cows/both/share', /cattle|cow|both|share|compet/i]] },
+  { q: 'Why is it important to protect habitats?',
+    frame: 'Protecting habitats keeps ______ safe and keeps ecosystems ______.',
+    model: 'Protecting habitats keeps organisms safe and keeps ecosystems balanced because organisms need food, water, and shelter there.',
+    groups: [['organisms/animals/plants/living things', /organism|animal|plant|living|wildlife|species/i], ['balance/safe/survive/need', /balanc|safe|surviv|need|food|shelter|home/i]] },
+  { q: 'Explain why an alligator from South Georgia may not survive in a lake in the cold North Georgia mountains.',
+    frame: 'An alligator needs ______ areas, but winters in the mountains are ______.',
+    model: 'An alligator needs warm sunny areas to control its body temperature, but winters in the mountains are too cold for it to survive.',
+    groups: [['warm/sunny/heat', /warm|sun|heat|hot/i], ['cold/winter', /cold|winter|freez|cool/i], ['not survive/die', /not surviv|die|dies|can'?t|cannot|won'?t|harm|too cold|unable|to surviv/i]] }
+];
+
+/* ===== MATCHING SETS ===== */
+const MATCHES = {
+  'Fossil Words': [['Fossil', 'Preserved remains or traces of past life'], ['Fossilization', 'The rare process of becoming a fossil'], ['Sediment', 'Mud, silt and sand in layers'], ['Mold', 'An empty space shaped like the organism'], ['Cast', 'A stone copy that fills a mold'], ['Trace fossil', 'A footprint or burrow']],
+  'Fossil Clues': [['Sharp teeth', 'Carnivore (meat-eater)'], ['Flat teeth', 'Herbivore (plant-eater)'], ['Both kinds of teeth', 'Omnivore'], ['Clam fossil', 'Lived in water'], ['Palm fossil in a cold place', 'Place was once warm'], ['Amber', 'Insect trapped in tree sap']],
+  'Georgia Habitats': [['Mountain', 'Rugged ridges and waterfalls'], ['Piedmont', 'Rolling hills and red clay'], ['Marsh / swamp', 'Low land often covered by water'], ['Coast', 'Beaches and barrier islands'], ['Atlantic Ocean', 'Open salt water'], ['Elevation', 'Height above sea level']],
+  'Who Lives Where': [['Black bear', 'Mountain'], ['Brown thrasher', 'Piedmont'], ['Alligator', 'Swamp'], ['Ghost crab', 'Coast'], ['Sea turtle', 'Atlantic Ocean'], ['Pitcher plant', 'Wet, low-nutrient soil']],
+  'Adaptations': [['Webbed feet', 'Swimming'], ['Thick waxy leaves', 'Repel salty spray'], ['Needle-like leaves', 'Hold water in freezing winters'], ['Deep, broad roots', 'Get water'], ['Camouflage', 'Blend in'], ['Mimicry', 'Copy another organism']],
+  'Habitat Changes': [['Deforestation', 'Animals lose food and shelter'], ['Pollution in a pond', 'Fish may get sick or die'], ['Flooding', 'Ground nests may be covered'], ['Milkweed removed', 'Monarchs change migration path'], ['Cattle added to deer land', 'Less grass for deer'], ['Habitat destruction', 'Endangerment or extinction']]
+};
+
+/* ===== MEMORY GAME PAIRS ===== */
+const MEMORY = {
+  'Fossils': [['Fossil', 'Remains or traces of past life'], ['Carnivore', 'Sharp teeth'], ['Herbivore', 'Flat teeth'], ['Clam fossil', 'Lived in water'], ['Sediment', 'Mud, silt, sand'], ['Minerals', 'Replace bones'], ['Mold', 'Empty space'], ['Cast', 'Stone copy'], ['Amber', 'Hardened sap'], ['Extinct', 'None left alive']],
+  'Habitats': [['Mountain', 'Waterfalls and ridges'], ['Piedmont', 'Red clay, central Georgia'], ['Swamp', 'Flooded low land'], ['Coast', 'Barrier islands'], ['Ocean', 'Salt water'], ['Black bear', 'Mountain animal'], ['Alligator', 'Needs warm water'], ['Seaweed', 'Needs salt water'], ['Palm tree', 'Needs warm climate'], ['Thrive', 'Grow and live well']],
+  'Adaptations & Change': [['Hibernation', 'Winter sleep'], ['Migration', 'Move away'], ['Camouflage', 'Blend in'], ['Mimicry', 'Copy another'], ['Webbed feet', 'Swim'], ['Waxy leaves', 'Block salt spray'], ['Deforestation', 'Trees cleared'], ['Pollution', 'Makes water unsafe'], ['Flood', 'Covers nests'], ['Habitat loss', 'Can cause extinction']]
+};
+
+/* ===== SEQUENCES ===== */
+const SEQS = {
+  'How a fossil forms': ['An organism dies.', 'It is buried quickly in mud or sand (sediment).', 'Soft parts decay, and minerals seep in and replace the bones.', 'Over a very long time, the sediment hardens into rock.', 'A scientist discovers the fossil.'],
+  'Make a model fossil': ['Press a shell into soft clay.', 'Take the shell out. The empty print is the mold.', 'Pour plaster into the mold.', 'Let the plaster harden.', 'Peel the clay away to see the cast.'],
+  'Forest changes': ['Developers cut down the trees.', 'Animals lose food and shelter.', 'Animals move away to find what they need.', 'Fewer animals live in the area.'],
+  'Explain it like a scientist': ['Claim: say your answer (for example, "The palm will not survive").', 'Evidence: give a fact ("The mountains are cold").', 'Reason: connect it ("Palm trees need warm weather, so cold harms it").', 'Check: does your answer match the needs of the organism?']
+};
+
+/* ===== HELPERS ===== */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function h(tag, props) {
+  const e = document.createElement(tag);
+  props = props || {};
+  Object.keys(props).forEach(k => {
+    if (k === 'class') e.className = props[k];
+    else if (k === 'html') e.innerHTML = props[k];
+    else if (k.indexOf('on') === 0) e.addEventListener(k.slice(2), props[k]);
+    else e.setAttribute(k, props[k]);
+  });
+  Array.prototype.slice.call(arguments, 2).flat(5).forEach(c => { if (c == null || c === false) return; e.append(c.nodeType ? c : document.createTextNode(c)); });
+  return e;
+}
+const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
+
+/* ===== STATE ===== */
+const KEY = 'districtPrep_fossil_habitat_v1';
+function loadState() {
+  let d = {};
+  try { d = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { d = {}; }
+  const base = { stars: 0, att: { F: 0, H: 0 }, cor: { F: 0, H: 0 }, missed: {}, best: {}, done: {}, plan: {}, badges: {} };
+  return Object.assign(base, d);
+}
+let ST = loadState();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) { } renderTop(); }
+function addStars(n, quiet) { ST.stars += n; save(); if (!quiet) confetti(Math.min(14, 4 + n)); }
+function badge(name) { if (!ST.badges[name]) { ST.badges[name] = true; addStars(5); } }
+function record(q, ok) {
+  ST.att[q.subj]++; if (ok) { ST.cor[q.subj]++; delete ST.missed[q.id]; } else ST.missed[q.id] = 1;
+}
+const LEVELS = [[0, 'Fossil Digger'], [30, 'Habitat Explorer'], [80, 'Junior Scientist'], [160, 'Science Star'], [280, 'Test Champion']];
+function levelName() { let n = LEVELS[0][1]; LEVELS.forEach(l => { if (ST.stars >= l[0]) n = l[1]; }); return n; }
+function renderTop() {
+  $('#topStars').textContent = '⭐ ' + ST.stars + ' stars';
+  $('#topLevel').textContent = levelName();
+  const a = ST.att.F + ST.att.H, c = ST.cor.F + ST.cor.H;
+  $('#topAcc').textContent = 'Accuracy ' + pct(c, a) + '%';
+  const rf = $('#readyF'); if (rf) {
+    $('#readyF').textContent = ST.att.F ? pct(ST.cor.F, ST.att.F) + '%' : '–';
+    $('#readyH').textContent = ST.att.H ? pct(ST.cor.H, ST.att.H) + '%' : '–';
+    $('#readyM').textContent = ST.best.mock != null ? ST.best.mock + '%' : '–';
+    $('#readyMissed').textContent = Object.keys(ST.missed).length;
+    const b = $('#badgeBox'); b.innerHTML = '';
+    Object.keys(ST.badges).forEach(k => b.append(h('span', { class: 'badge' }, k)));
+  }
+}
+function confetti(n) {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const em = ['🦴', '⭐', '🦕', '🐚', '✨', '🌿'];
+  for (let i = 0; i < n; i++) {
+    const el = h('div', { class: 'confetti' }, em[Math.floor(Math.random() * em.length)]);
+    el.style.left = Math.random() * 100 + 'vw'; el.style.animationDuration = (2 + Math.random() * 2) + 's';
+    document.body.append(el); setTimeout(() => el.remove(), 4200);
+  }
+}
+
+/* ===== NAVIGATION ===== */
+let examTimer = null;
+function goTo(sec) {
+  if (sec !== 'mock' && examTimer && examRunning) { if (!confirm('Your mock exam is still running. Leave it? (Your timer keeps going until you submit.)')) return; }
+  $$('.section').forEach(s => s.classList.remove('active'));
+  $('#' + sec).classList.add('active');
+  $$('#mainNav button').forEach(b => b.classList.toggle('active', b.dataset.sec === sec));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (sec === 'review') renderReview();
+  if (sec === 'home') renderTop();
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-go]'); if (t) { goTo(t.dataset.go); return; }
+  const n = e.target.closest('#mainNav button'); if (n) goTo(n.dataset.sec);
+});
+
+/* ===== QUESTION ENGINE ===== */
+const isCorrect = (q, sel) => sel.length === q.n && sel.every(x => x < q.n);
+function drawQuestion(box, q, order, sel, onPick, locked) {
+  box.innerHTML = '';
+  if (q.stim) box.append(h('div', { class: 'stim', html: q.stim }));
+  box.append(h('div', { class: 'quiz-q', html: q.q }));
+  if (q.n > 1) box.append(h('div', { class: 'pickmsg' }, 'Pick ' + (q.n === 2 ? 'TWO' : q.n) + ' answers.'));
+  const opts = h('div', { class: 'quiz-options' });
+  order.forEach((oi, k) => {
+    const b = h('button', { class: 'quiz-option', 'data-oi': oi, type: 'button' }, h('b', {}, String.fromCharCode(65 + k) + '.'), ' ', q.opts[oi]);
+    if (sel.indexOf(oi) >= 0) b.classList.add('selected');
+    b.addEventListener('click', () => { if (locked()) return; onPick(oi); $$('.quiz-option', opts).forEach(x => x.classList.toggle('selected', sel.indexOf(+x.dataset.oi) >= 0)); });
+    opts.append(b);
+  });
+  box.append(opts);
+  return opts;
+}
+function pickInto(q, sel, oi) {
+  const at = sel.indexOf(oi);
+  if (q.n === 1) { sel.length = 0; sel.push(oi); return; }
+  if (at >= 0) sel.splice(at, 1); else { sel.push(oi); if (sel.length > q.n) sel.shift(); }
+}
+
+/* ---- practice mode: feedback after each question ---- */
+function practice(root, list, cfg) {
+  let i = 0, right = 0; const wrongs = []; let streak = 0;
+  function show() {
+    if (i >= list.length) return finish();
+    const q = list[i], order = shuffle(q.opts.map((_, k) => k)), sel = []; let checked = false;
+    root.innerHTML = '';
+    root.append(h('div', { class: 'progress-wrap' }, h('div', { class: 'progress-bar', style: 'width:' + Math.round(100 * i / list.length) + '%' }, Math.round(100 * i / list.length) + '%')));
+    root.append(h('div', { class: 'scorerow' }, h('span', {}, 'Question ' + (i + 1) + ' of ' + list.length), h('span', {}, '✅ ' + right + ' right'), h('span', {}, '🔥 streak ' + streak), h('span', { class: 'lvl' }, q.lvl)));
+    const qbox = h('div', {}); root.append(qbox);
+    const opts = drawQuestion(qbox, q, order, sel, oi => pickInto(q, sel, oi), () => checked);
+    const fb = h('div', { class: 'feedback', style: 'display:none' });
+    const check = h('button', { class: 'btn green', type: 'button' }, 'Check answer');
+    const next = h('button', { class: 'btn blue', type: 'button', style: 'display:none' }, i === list.length - 1 ? 'Finish ➡' : 'Next ➡');
+    root.append(fb, h('div', { class: 'row' }, check, next, h('button', { class: 'btn ghost', type: 'button', onclick: () => { cfg.onExit && cfg.onExit(); } }, 'Quit')));
+    check.addEventListener('click', () => {
+      if (checked) return;
+      if (sel.length === 0) { fb.style.display = 'block'; fb.className = 'feedback warn'; fb.textContent = q.n > 1 ? 'Choose ' + q.n + ' answers first.' : 'Choose an answer first.'; return; }
+      if (q.n > 1 && sel.length < q.n) { fb.style.display = 'block'; fb.className = 'feedback warn'; fb.textContent = 'This question needs ' + q.n + ' answers.'; return; }
+      checked = true; const ok = isCorrect(q, sel); record(q, ok);
+      $$('.quiz-option', opts).forEach(b => { const oi = +b.dataset.oi; b.disabled = true; if (oi < q.n) b.classList.add('correct'); else if (sel.indexOf(oi) >= 0) b.classList.add('wrong'); });
+      fb.style.display = 'block';
+      if (ok) { right++; streak++; fb.className = 'feedback good'; fb.innerHTML = ''; fb.append(h('b', {}, 'Correct! '), q.why); ST.stars += (q.lvl === 'Stretch' ? 2 : 1); }
+      else { streak = 0; wrongs.push(q); fb.className = 'feedback bad'; fb.innerHTML = ''; fb.append(h('b', {}, 'Not yet. '), q.why, h('div', { class: 'say' }, 'Say it out loud: "I know because..."')); }
+      save(); check.style.display = 'none'; next.style.display = 'inline-block'; next.focus();
+    });
+    next.addEventListener('click', () => { i++; show(); });
+  }
+  function finish() {
+    const p = pct(right, list.length); const bonus = p === 100 ? 10 : p >= 90 ? 5 : 0;
+    if (bonus) { ST.stars += bonus; } if (p === 100 && list.length >= 8) badge('Perfect Round');
+    save(); if (bonus) confetti(18);
+    root.innerHTML = '';
+    root.append(h('div', { class: 'final-screen' },
+      h('div', { class: 'trophy' }, p >= 90 ? '🏆' : p >= 70 ? '🌟' : '🦴'),
+      h('h3', {}, p >= 90 ? 'Fossil-tastic!' : p >= 70 ? 'Great work!' : 'Good practice!'),
+      h('p', { class: 'bigscore' }, right + ' / ' + list.length + ' (' + p + '%)'),
+      h('p', {}, bonus ? '+' + bonus + ' bonus stars!' : 'Aim for 90% or higher, then try a fresh round.'),
+      wrongs.length ? h('div', { class: 'wronglist' }, h('h4', {}, 'Review these:'), wrongs.map(q => reviewItem(q))) : h('p', {}, '🎉 No mistakes this round!'),
+      h('div', { class: 'row center' }, cfg.again ? h('button', { class: 'btn green', type: 'button', onclick: cfg.again }, '🔄 New round') : null, h('button', { class: 'btn purple', type: 'button', onclick: () => cfg.onExit && cfg.onExit() }, 'Back to menu'))
+    ));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  show();
+}
+function reviewItem(q) {
+  const ans = q.opts.slice(0, q.n).join('  •  ');
+  return h('div', { class: 'review-item' }, h('div', { class: 'rq', html: q.q }), h('div', { class: 'ra' }, h('b', {}, 'Answer: '), ans), h('div', { class: 'rw' }, q.why));
+}
+
+/* ===== QUIZ LAB ===== */
+const CATS = [
+  ['real', '📝', 'My School Questions', 'The 18 real Unit 2 questions (4d and 4e)'],
+  ['fossil-basics', '🦴', 'Fossil Basics', 'Words and big ideas'],
+  ['fossil-clues', '🔍', 'Fossil Clues', 'Environment, diet, comparing'],
+  ['fossil-process', '⏳', 'How Fossils Form', 'Steps, molds, casts, models'],
+  ['habitat-features', '🌲', 'Georgia Habitats', 'Mountain, Piedmont, marsh, coast, ocean'],
+  ['adaptations', '🦶', 'Adaptations', 'Features and behaviors'],
+  ['thrive', '🌴', 'Thrive or Not? (4d)', 'Why organisms live in one habitat but not another'],
+  ['change', '🏗️', 'Habitat Changes (4e)', 'Floods, trees, pollution, people'],
+  ['mixF', '🦕', 'Fossil Mix', 'Random from all fossil topics'],
+  ['mixH', '🌿', 'Habitat Mix', 'Random from all habitat topics'],
+  ['mixAll', '🎯', 'Super Mix', 'Everything, shuffled']
+];
+function poolFor(cat, lvl) {
+  let p = QS.filter(q => cat === 'mixF' ? q.subj === 'F' : cat === 'mixH' ? q.subj === 'H' : cat === 'mixAll' ? true : (q.cat === cat || q.also === cat));
+  if (lvl && lvl !== 'All') p = p.filter(q => q.lvl === lvl);
+  return p;
+}
+function buildQuizLab() {
+  const root = $('#quizRoot'); root.innerHTML = '';
+  const lvlSel = h('select', { id: 'lvlSel' }, ['All', W, A, S].map(x => h('option', { value: x }, x === 'All' ? 'All levels' : x)));
+  const grid = h('div', { class: 'cat-grid' });
+  const render = () => {
+    grid.innerHTML = '';
+    CATS.forEach(c => {
+      const n = poolFor(c[0], lvlSel.value).length;
+      const card = h('button', { class: 'hero-tile', type: 'button', onclick: () => startCat(c) }, h('span', { class: 'emoji' }, c[1]), h('span', { class: 'label' }, c[2]), h('small', {}, c[3]), h('small', { class: 'cnt' }, n + ' questions'));
+      if (n === 0) card.disabled = true; grid.append(card);
+    });
+  };
+  lvlSel.addEventListener('change', render);
+  root.append(h('div', { class: 'row' }, h('label', {}, 'Level: '), lvlSel), h('p', { class: 'tiny' }, 'Each round gives you up to 10 new, shuffled questions (My School Questions gives all 18). Hit "New round" for different ones.'), grid);
+  render();
+}
+function startCat(c) {
+  const root = $('#quizRoot');
+  const go = () => {
+    let p = shuffle(poolFor(c[0], $('#lvlSel') ? $('#lvlSel').value : 'All'));
+    const size = c[0] === 'real' ? 18 : 10; p = p.slice(0, size);
+    practice(root, p, { onExit: buildQuizLab, again: go });
+  };
+  go();
+}
+
+/* ===== TRUE / FALSE ===== */
+function buildTF() {
+  const root = $('#tfRoot'); root.innerHTML = '';
+  root.append(h('p', {}, 'Is the statement a FACT or a FIB? Answer fast, then read why. 15 per round.'), h('button', { class: 'btn green', type: 'button', onclick: runTF }, '▶ Start round'));
+}
+function runTF() {
+  const root = $('#tfRoot'); const list = shuffle(TF).slice(0, 15); let i = 0, right = 0; const wrongs = [];
+  function show() {
+    if (i >= list.length) {
+      const p = pct(right, list.length); ST.stars += p >= 90 ? 6 : 3; if (p === 100) badge('Fact Checker'); save(); confetti(8);
+      root.innerHTML = ''; root.append(h('div', { class: 'final-screen' }, h('div', { class: 'trophy' }, '⚡'), h('h3', {}, 'Round done!'), h('p', { class: 'bigscore' }, right + ' / ' + list.length),
+        wrongs.length ? h('div', { class: 'wronglist' }, h('h4', {}, 'Review:'), wrongs.map(w => h('div', { class: 'review-item' }, h('div', { class: 'rq' }, w[0]), h('div', { class: 'ra' }, h('b', {}, w[1] ? 'FACT' : 'FIB')), h('div', { class: 'rw' }, w[2])))) : h('p', {}, 'Perfect!'),
+        h('div', { class: 'row center' }, h('button', { class: 'btn green', type: 'button', onclick: runTF }, '🔄 Again'))));
+      return;
+    }
+    const t = list[i]; let done = false;
+    root.innerHTML = '';
+    root.append(h('div', { class: 'scorerow' }, h('span', {}, (i + 1) + ' of ' + list.length), h('span', {}, '✅ ' + right)));
+    const fb = h('div', { class: 'feedback', style: 'display:none' });
+    const nx = h('button', { class: 'btn blue', type: 'button', style: 'display:none', onclick: () => { i++; show(); } }, 'Next ➡');
+    const ans = v => { if (done) return; done = true; const ok = v === t[1]; if (ok) { right++; ST.stars += 1; } else wrongs.push(t); ST.att.H += 0; save(); fb.style.display = 'block'; fb.className = 'feedback ' + (ok ? 'good' : 'bad'); fb.textContent = (ok ? 'Correct! ' : 'Not quite. ') + 'It is a ' + (t[1] ? 'FACT' : 'FIB') + '. ' + t[2]; nx.style.display = 'inline-block'; };
+    root.append(h('div', { class: 'tf-card' }, t[0]), h('div', { class: 'row center' }, h('button', { class: 'btn green big', type: 'button', onclick: () => ans(true) }, '✅ FACT'), h('button', { class: 'btn red big', type: 'button', onclick: () => ans(false) }, '❌ FIB')), fb, h('div', { class: 'row center' }, nx));
+  }
+  show();
+}
+
+/* ===== FILL IN THE BLANK ===== */
+function norm(s) { return s.toLowerCase().replace(/[^a-z\s-]/g, '').replace(/^(a|an|the)\s+/, '').trim(); }
+function buildFills() {
+  const root = $('#blanksRoot'); root.innerHTML = '';
+  root.append(h('p', {}, 'Type the missing word. Spelling counts! Use the word bank, or turn it off for a bigger challenge.'));
+  const grid = h('div', { class: 'cat-grid' });
+  Object.keys(FILLS).forEach(k => grid.append(h('button', { class: 'hero-tile', type: 'button', onclick: () => runFill(k) }, h('span', { class: 'emoji' }, k.indexOf('Fossil') === 0 ? '🦴' : '🌲'), h('span', { class: 'label' }, k), h('small', {}, FILLS[k].length + ' sentences'))));
+  root.append(grid);
+}
+function runFill(key) {
+  const root = $('#blanksRoot'); const items = FILLS[key]; root.innerHTML = '';
+  const bank = h('div', { class: 'bank' }, shuffle(items.map(x => x[1][0])).map(w => h('span', { class: 'chip' }, w)));
+  const tog = h('button', { class: 'btn ghost', type: 'button', onclick: () => { bank.style.display = bank.style.display === 'none' ? 'flex' : 'none'; } }, 'Show / hide word bank');
+  root.append(h('h3', {}, key), h('div', { class: 'row' }, tog), bank);
+  const inputs = items.map((it, idx) => {
+    const parts = it[0].split('______'); const inp = h('input', { type: 'text', class: 'blank-input', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'blank ' + (idx + 1) });
+    root.append(h('div', { class: 'blank-item' }, (idx + 1) + '. ' + parts[0], inp, parts[1] || '')); return inp;
+  });
+  const fb = h('div', { class: 'feedback', style: 'display:none' });
+  const check = () => {
+    let c = 0;
+    inputs.forEach((inp, i) => { const ok = items[i][1].indexOf(norm(inp.value)) >= 0; inp.classList.toggle('correct', ok); inp.classList.toggle('wrong', !ok); if (ok) c++; });
+    fb.style.display = 'block';
+    if (c === items.length) { fb.className = 'feedback good'; fb.textContent = '🎉 All ' + c + ' correct!'; if (!ST.done['fill' + key]) { ST.done['fill' + key] = 1; addStars(6); } else save(); }
+    else { fb.className = 'feedback bad'; fb.textContent = c + ' / ' + items.length + ' correct. Fix the red boxes, or press Show answers.'; }
+  };
+  const show = () => { inputs.forEach((inp, i) => { if (!items[i][1].includes(norm(inp.value))) { inp.value = items[i][1][0]; inp.classList.add('shown'); inp.classList.remove('wrong'); } }); };
+  root.append(h('div', { class: 'row center' }, h('button', { class: 'btn green', type: 'button', onclick: check }, '✅ Check'), h('button', { class: 'btn ghost', type: 'button', onclick: show }, 'Show answers'), h('button', { class: 'btn purple', type: 'button', onclick: () => runFill(key) }, '🔄 Try again'), h('button', { class: 'btn ghost', type: 'button', onclick: buildFills }, 'Menu')), fb);
+}
+
+/* ===== EXPLAIN IT ===== */
+function buildExplain() {
+  const root = $('#explainRoot'); root.innerHTML = '';
+  root.append(h('p', {}, 'Write a full sentence answer like on the test. Use the sentence starter. I will check for key science ideas.'));
+  const list = h('div', { class: 'cat-grid' });
+  EXPLAIN.forEach((e, i) => list.append(h('button', { class: 'hero-tile', type: 'button', onclick: () => runExplain(i) }, h('span', { class: 'emoji' }, '✍️'), h('span', { class: 'label' }, 'Prompt ' + (i + 1)), h('small', {}, e.q.slice(0, 70) + (e.q.length > 70 ? '...' : '')))));
+  root.append(list);
+}
+function runExplain(i) {
+  const root = $('#explainRoot'); const e = EXPLAIN[i]; root.innerHTML = '';
+  const ta = h('textarea', { rows: 4, class: 'explain-ta', placeholder: 'Type your answer here...' });
+  const fb = h('div', { class: 'feedback', style: 'display:none' }); const model = h('div', { class: 'ans-box', style: 'display:none' }, h('b', {}, 'Model answer: '), e.model);
+  const check = () => {
+    const t = ta.value.trim(); fb.style.display = 'block';
+    if (t.split(/\s+/).length < 4) { fb.className = 'feedback warn'; fb.textContent = 'Write a full sentence with a "because".'; return; }
+    const hits = e.groups.map(g => ({ name: g[0], ok: g[1].test(t) })); const got = hits.filter(x => x.ok).length;
+    fb.className = 'feedback ' + (got === hits.length ? 'good' : got >= Math.ceil(hits.length / 2) ? 'warn' : 'bad'); fb.innerHTML = '';
+    fb.append(h('b', {}, got === hits.length ? 'Excellent! You included every key idea.' : 'You got ' + got + ' of ' + hits.length + ' key ideas.'));
+    fb.append(h('ul', {}, hits.map(x => h('li', {}, (x.ok ? '✅ ' : '⬜ Add: ') + x.name))));
+    if (!ST.done['ex' + i] && got >= Math.ceil(hits.length / 2)) { ST.done['ex' + i] = 1; addStars(got === hits.length ? 4 : 2); } else save();
+    if (got === hits.length && EXPLAIN.every((_, k) => ST.done['ex' + k])) badge('Explain-It Expert');
+  };
+  root.append(h('h3', {}, 'Prompt ' + (i + 1) + ' of ' + EXPLAIN.length), h('div', { class: 'story-box' }, e.q), h('div', { class: 'tip-box' }, h('b', {}, 'Sentence starter: '), e.frame), ta,
+    h('div', { class: 'row center' }, h('button', { class: 'btn green', type: 'button', onclick: check }, '✅ Check my answer'), h('button', { class: 'btn ghost', type: 'button', onclick: () => { model.style.display = 'block'; } }, 'Show model answer'),
+      i < EXPLAIN.length - 1 ? h('button', { class: 'btn blue', type: 'button', onclick: () => runExplain(i + 1) }, 'Next ➡') : null, h('button', { class: 'btn ghost', type: 'button', onclick: buildExplain }, 'Menu')), fb, model,
+    h('p', { class: 'tiny' }, 'The checker looks for key words, so your answer can still be correct in different words. Compare with the model answer.'));
+}
+
+/* ===== MATCHING ===== */
+function buildMatch() {
+  const root = $('#matchRoot'); root.innerHTML = '';
+  const grid = h('div', { class: 'cat-grid' });
+  Object.keys(MATCHES).forEach(k => grid.append(h('button', { class: 'hero-tile', type: 'button', onclick: () => runMatch(k) }, h('span', { class: 'emoji' }, '🔗'), h('span', { class: 'label' }, k), h('small', {}, '6 pairs'))));
+  root.append(h('p', {}, 'Tap a card on the left, then its partner on the right.'), grid);
+}
+function runMatch(key) {
+  const root = $('#matchRoot'); const pairs = MATCHES[key]; root.innerHTML = '';
+  let L = null, R = null, found = 0, tries = 0;
+  const status = h('div', { class: 'stars-display' }, 'Matches: 0 / ' + pairs.length + '  |  Tries: 0');
+  const colL = h('div', {}), colR = h('div', {});
+  const mk = (txt, idx, side, col) => { const d = h('button', { class: 'match-item', type: 'button' }, txt); d.addEventListener('click', () => pick(d, idx, side)); col.append(d); };
+  shuffle(pairs.map((p, i) => i)).forEach(i => mk(pairs[i][0], i, 'L', colL));
+  shuffle(pairs.map((p, i) => i)).forEach(i => mk(pairs[i][1], i, 'R', colR));
+  function pick(d, idx, side) {
+    if (d.classList.contains('matched')) return;
+    $$('.match-item', side === 'L' ? colL : colR).forEach(x => x.classList.remove('selected')); d.classList.add('selected');
+    if (side === 'L') L = { d, idx }; else R = { d, idx };
+    if (L && R) {
+      tries++; const a = L, b = R; L = R = null;
+      if (a.idx === b.idx) { [a.d, b.d].forEach(x => { x.classList.remove('selected'); x.classList.add('matched'); }); found++; if (found === pairs.length) { const first = !ST.done['m' + key]; ST.done['m' + key] = 1; if (first) addStars(5); else save(); } }
+      else { [a.d, b.d].forEach(x => { x.classList.add('shake'); setTimeout(() => { x.classList.remove('shake'); x.classList.remove('selected'); }, 450); }); }
+      status.textContent = 'Matches: ' + found + ' / ' + pairs.length + '  |  Tries: ' + tries + (found === pairs.length ? '  🎉 Done!' : '');
+    }
+  }
+  root.append(h('h3', {}, key), h('div', { class: 'match-grid' }, h('div', {}, h('h4', {}, 'Term'), colL), h('div', {}, h('h4', {}, 'Match'), colR)), status, h('div', { class: 'row center' }, h('button', { class: 'btn purple', type: 'button', onclick: () => runMatch(key) }, '🔄 Shuffle'), h('button', { class: 'btn ghost', type: 'button', onclick: buildMatch }, 'Menu')));
+}
+
+/* ===== SEQUENCE ===== */
+function buildSeq() {
+  const root = $('#seqRoot'); root.innerHTML = '';
+  const grid = h('div', { class: 'cat-grid' });
+  Object.keys(SEQS).forEach(k => grid.append(h('button', { class: 'hero-tile', type: 'button', onclick: () => runSeq(k) }, h('span', { class: 'emoji' }, '🔢'), h('span', { class: 'label' }, k), h('small', {}, SEQS[k].length + ' steps'))));
+  root.append(h('p', {}, 'Put the steps in order. Use the ▲ ▼ buttons (or drag on a computer).'), grid);
+}
+function runSeq(key) {
+  const root = $('#seqRoot'); const steps = SEQS[key]; root.innerHTML = '';
+  let order = shuffle(steps.map((_, i) => i)); if (order.every((v, i) => v === i)) order = order.reverse();
+  const list = h('ul', { class: 'seq-list' }); const fb = h('div', { class: 'feedback', style: 'display:none' }); let dragFrom = null;
+  function draw() {
+    list.innerHTML = '';
+    order.forEach((si, pos) => {
+      const li = h('li', { class: 'seq-item', draggable: 'true' }, h('span', { class: 'seq-num' }, pos + 1), h('span', { class: 'seq-text' }, steps[si]),
+        h('span', { class: 'seq-btns' }, h('button', { type: 'button', 'aria-label': 'move up', onclick: () => mv(pos, -1) }, '▲'), h('button', { type: 'button', 'aria-label': 'move down', onclick: () => mv(pos, 1) }, '▼')));
+      li.addEventListener('dragstart', () => { dragFrom = pos; li.classList.add('dragging'); }); li.addEventListener('dragend', () => li.classList.remove('dragging'));
+      li.addEventListener('dragover', e => e.preventDefault());
+      li.addEventListener('drop', e => { e.preventDefault(); if (dragFrom == null) return; const m = order.splice(dragFrom, 1)[0]; order.splice(pos, 0, m); dragFrom = null; draw(); });
+      list.append(li);
+    });
+  }
+  function mv(p, d) { const q = p + d; if (q < 0 || q >= order.length) return; [order[p], order[q]] = [order[q], order[p]]; fb.style.display = 'none'; draw(); }
+  function check() {
+    const lis = $$('.seq-item', list); let ok = 0; order.forEach((si, pos) => { const good = si === pos; if (good) ok++; lis[pos].classList.toggle('good', good); lis[pos].classList.toggle('bad', !good); });
+    fb.style.display = 'block';
+    if (ok === steps.length) { fb.className = 'feedback good'; fb.textContent = '🎉 Perfect order!'; if (!ST.done['s' + key]) { ST.done['s' + key] = 1; addStars(5); } }
+    else { fb.className = 'feedback bad'; fb.textContent = ok + ' of ' + steps.length + ' steps are in the right place. Green = right spot. Fix the red ones.'; }
+  }
+  draw();
+  root.append(h('h3', {}, key), list, h('div', { class: 'row center' }, h('button', { class: 'btn green', type: 'button', onclick: check }, '✅ Check order'), h('button', { class: 'btn purple', type: 'button', onclick: () => runSeq(key) }, '🔄 Shuffle'), h('button', { class: 'btn ghost', type: 'button', onclick: buildSeq }, 'Menu')), fb);
+}
+
+/* ===== MEMORY GAME ===== */
+function buildMemory() {
+  const root = $('#memRoot'); root.innerHTML = '';
+  root.append(h('p', {}, 'Flip two cards. A word card matches its meaning card. Choose a topic and size.'));
+  const lv = [['Easy', 6], ['Medium', 8], ['Hard', 10]];
+  Object.keys(MEMORY).forEach(k => {
+    root.append(h('div', { class: 'card-panel mini' }, h('b', {}, k), h('div', { class: 'row' }, lv.map(l => h('button', { class: 'btn blue', type: 'button', onclick: () => runMemory(k, l[1]) }, l[0] + ' (' + l[1] + ' pairs)')))));
+  });
+}
+function runMemory(key, n) {
+  const root = $('#memRoot'); root.innerHTML = '';
+  const pairs = shuffle(MEMORY[key]).slice(0, n); const cards = [];
+  pairs.forEach((p, i) => { cards.push({ pid: i, t: p[0], k: 'term' }); cards.push({ pid: i, t: p[1], k: 'clue' }); });
+  const deck = shuffle(cards); let first = null, lock = false, tries = 0, found = 0;
+  const stats = h('div', { class: 'memory-stats' }, 'Tries: 0 | Pairs: 0 / ' + n);
+  const grid = h('div', { class: 'memory-grid' });
+  deck.forEach(c => {
+    const d = h('button', { class: 'memory-card', type: 'button', 'aria-label': 'hidden card' }, '❓');
+    d.addEventListener('click', () => {
+      if (lock || d.classList.contains('flipped') || d.classList.contains('matched')) return;
+      d.classList.add('flipped', c.k); d.textContent = c.t;
+      if (!first) { first = { d, c }; return; }
+      tries++; const a = first; first = null; lock = true;
+      if (a.c.pid === c.pid) { setTimeout(() => { a.d.classList.add('matched'); d.classList.add('matched'); found++; lock = false; upd(); }, 350); }
+      else { setTimeout(() => { [a.d, d].forEach(x => { x.classList.remove('flipped', 'term', 'clue'); x.textContent = '❓'; }); lock = false; }, 950); }
+      upd();
+    });
+    grid.append(d);
+  });
+  function upd() {
+    stats.textContent = 'Tries: ' + tries + ' | Pairs: ' + found + ' / ' + n;
+    if (found === n) {
+      const k = 'mem' + key + n; const best = ST.best[k]; if (best == null || tries < best) ST.best[k] = tries;
+      const first = !ST.done[k]; ST.done[k] = 1; if (first) addStars(4 + n / 2); else save(); confetti(12);
+      stats.textContent += '  🎉 You did it! Best: ' + ST.best[k] + ' tries';
+    }
+  }
+  root.append(h('h3', {}, key + ' – ' + n + ' pairs'), stats, grid, h('div', { class: 'row center' }, h('button', { class: 'btn purple', type: 'button', onclick: () => runMemory(key, n) }, '🔄 New game'), h('button', { class: 'btn ghost', type: 'button', onclick: buildMemory }, 'Menu')));
+}
+
+/* ===== MOCK EXAM (45 minutes) ===== */
+let examRunning = false;
+function buildMock() {
+  const root = $('#mockRoot'); root.innerHTML = ''; examRunning = false; clearInterval(examTimer); examTimer = null;
+  root.append(
+    h('p', {}, 'This is practice for the real thing. No hints and no feedback until you submit. You can flag questions, skip around, and change answers.'),
+    h('div', { class: 'cat-grid' },
+      h('button', { class: 'hero-tile', type: 'button', onclick: () => runMock(40, 45) }, h('span', { class: 'emoji' }, '📝'), h('span', { class: 'label' }, 'Full Mock Exam'), h('small', {}, '40 questions • 45 minutes • Fossils + Habitats')),
+      h('button', { class: 'hero-tile', type: 'button', onclick: () => runMock(20, 22) }, h('span', { class: 'emoji' }, '⏱️'), h('span', { class: 'label' }, 'Mini Mock'), h('small', {}, '20 questions • 22 minutes')),
+      h('button', { class: 'hero-tile', type: 'button', onclick: () => runMock(15, 0) }, h('span', { class: 'emoji' }, '🧘'), h('span', { class: 'label' }, 'No-Timer Practice Test'), h('small', {}, '15 questions • relaxed pace'))),
+    h('div', { class: 'tip-box' }, h('b', {}, 'Goal: '), 'Score 90% or higher on a Full Mock. Best so far: ' + (ST.best.mock != null ? ST.best.mock + '%' : 'not taken yet') + '.'));
+}
+function composeExam(n) {
+  const F = shuffle(QS.filter(q => q.subj === 'F')), real = shuffle(QS.filter(q => q.cat === 'real')), Hn = shuffle(QS.filter(q => q.subj === 'H' && q.cat !== 'real'));
+  const half = Math.floor(n / 2); const nReal = Math.min(real.length, Math.round(half * 0.45));
+  const list = F.slice(0, n - half).concat(real.slice(0, nReal), Hn.slice(0, half - nReal));
+  return shuffle(list);
+}
+function runMock(n, mins) {
+  const root = $('#mockRoot'); const exam = composeExam(n); examRunning = true;
+  const ans = exam.map(() => []); const flag = exam.map(() => false); const orders = exam.map(q => shuffle(q.opts.map((_, k) => k)));
+  let cur = 0; const total = mins * 60 * 1000; const startT = Date.now(); let showTimer = true;
+  const timerEl = h('div', { class: 'timer' }); const gridEl = h('div', { class: 'qgrid' }); const qbox = h('div', { class: 'examq' }); const nav = h('div', { class: 'row center' });
+  function tick() {
+    if (!mins) { timerEl.textContent = '⏱ ' + fmt(Date.now() - startT) + ' elapsed'; return; }
+    const left = Math.max(0, total - (Date.now() - startT)); timerEl.textContent = showTimer ? '⏱ ' + fmt(left) + ' left' : '⏱ (timer hidden)';
+    timerEl.classList.toggle('low', left < 5 * 60 * 1000); if (left <= 0) { submit(true); }
+  }
+  const fmt = ms => { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  function drawGrid() {
+    gridEl.innerHTML = '';
+    exam.forEach((q, i) => { const b = h('button', { type: 'button', class: 'qdot' + (i === cur ? ' cur' : '') + (ans[i].length ? ' done' : '') + (flag[i] ? ' flag' : '') }, i + 1); b.addEventListener('click', () => { cur = i; draw(); }); gridEl.append(b); });
+  }
+  function draw() {
+    const q = exam[cur];
+    drawQuestion(qbox, q, orders[cur], ans[cur], oi => { pickInto(q, ans[cur], oi); drawGrid(); }, () => false);
+    qbox.prepend(h('div', { class: 'scorerow' }, h('span', {}, 'Question ' + (cur + 1) + ' of ' + exam.length), h('span', {}, flag[cur] ? '🚩 flagged' : '')));
+    nav.innerHTML = '';
+    nav.append(h('button', { class: 'btn blue', type: 'button', onclick: () => { if (cur > 0) { cur--; draw(); } } }, '⬅ Back'),
+      h('button', { class: 'btn ghost', type: 'button', onclick: () => { flag[cur] = !flag[cur]; draw(); } }, flag[cur] ? 'Remove flag' : '🚩 Flag for later'),
+      h('button', { class: 'btn blue', type: 'button', onclick: () => { if (cur < exam.length - 1) { cur++; draw(); } } }, 'Next ➡'));
+    drawGrid();
+  }
+  function submit(auto) {
+    const left = ans.filter(a => !a.length).length;
+    if (!auto && left && !confirm('You have ' + left + ' unanswered question(s). Submit anyway?')) return;
+    if (!auto && !left && !confirm('Ready to submit?')) return;
+    clearInterval(examTimer); examTimer = null; examRunning = false; results(auto);
+  }
+  function results(auto) {
+    const used = Date.now() - startT; let ok = 0; const bySubj = { F: [0, 0], H: [0, 0] }; const wrong = [];
+    exam.forEach((q, i) => { const c = isCorrect(q, ans[i]); record(q, c); bySubj[q.subj][1]++; if (c) { ok++; bySubj[q.subj][0]++; } else wrong.push(q); });
+    const p = pct(ok, exam.length);
+    if (n === 40) { if (ST.best.mock == null || p > ST.best.mock) ST.best.mock = p; }
+    const st = Math.round(p / 5) + (p >= 90 ? 10 : 0); ST.stars += st; if (n === 40 && p >= 90) badge('Mock Exam 90%+'); save(); if (p >= 90) confetti(24);
+    root.innerHTML = '';
+    root.append(h('div', { class: 'final-screen' },
+      h('div', { class: 'trophy' }, p >= 95 ? '🏆' : p >= 85 ? '🌟' : '🦴'),
+      h('h3', {}, auto ? 'Time is up! Here is your result:' : 'Exam complete!'),
+      h('p', { class: 'bigscore' }, ok + ' / ' + exam.length + ' (' + p + '%)'),
+      h('p', {}, 'Time used: ' + fmt(used) + ' • Fossils ' + bySubj.F[0] + '/' + bySubj.F[1] + ' • Habitats ' + bySubj.H[0] + '/' + bySubj.H[1] + ' • +' + st + ' stars'),
+      h('p', { class: 'tiny' }, p >= 95 ? 'Wow. That is 100%-level thinking. Keep it up!' : p >= 85 ? 'Strong! Fix the missed ones below and try another mock.' : 'Good practice. Study the review below, then retake. Each retake draws new questions.'),
+      wrong.length ? h('div', { class: 'wronglist' }, h('h4', {}, 'Your missed questions (' + wrong.length + '):'), wrong.map(q => reviewItem(q))) : h('p', {}, '🎉 Perfect score!'),
+      h('div', { class: 'row center' }, h('button', { class: 'btn green', type: 'button', onclick: () => runMock(n, mins) }, '🔄 New exam'), h('button', { class: 'btn purple', type: 'button', onclick: buildMock }, 'Menu'))));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  root.innerHTML = '';
+  const hideBtn = mins ? h('button', { class: 'btn ghost small', type: 'button', onclick: () => { showTimer = !showTimer; tick(); } }, 'Hide/show timer') : null;
+  root.append(h('div', { class: 'examtop' }, timerEl, hideBtn, h('button', { class: 'btn red small', type: 'button', onclick: () => submit(false) }, 'Submit exam')), gridEl, qbox, nav,
+    h('p', { class: 'tiny' }, 'Legend: dark = current, green = answered, orange outline = flagged.'));
+  draw(); tick(); examTimer = setInterval(tick, 1000);
+}
+
+/* ===== MISTAKE REVIEW ===== */
+function renderReview() {
+  const root = $('#reviewRoot'); root.innerHTML = '';
+  const ids = Object.keys(ST.missed).map(Number); const qs = ids.map(id => QS.find(q => q.id === id)).filter(Boolean);
+  root.append(h('p', {}, qs.length ? qs.length + ' question(s) to fix. Practice them until they all turn green!' : 'No missed questions right now. Take a quiz or mock exam to fill this list.'));
+  if (qs.length) root.append(h('div', { class: 'row' }, h('button', { class: 'btn green', type: 'button', onclick: () => { const r = h('div', {}); root.innerHTML = ''; root.append(r); practice(r, shuffle(qs).slice(0, 15), { onExit: renderReview, again: renderReview }); } }, '🎯 Practice my missed questions')), qs.map(q => reviewItem(q)));
+}
+
+/* ===== LEARN TABS & HOME ===== */
+$$('.tabbtn').forEach(b => b.addEventListener('click', () => { $$('.tabbtn').forEach(x => x.classList.toggle('active', x === b)); $$('.tabpane').forEach(p => p.classList.toggle('active', p.id === b.dataset.tab)); }));
+let flashDeck = 'fossil', flashIdx = 0, flashList = [];
+function setFlash(deck) { flashDeck = deck; flashIdx = 0; flashList = FLASH[deck].slice(); $$('.deckbtn').forEach(b => b.classList.toggle('active', b.dataset.deck === deck)); drawFlash(); }
+function drawFlash() { const c = flashList[flashIdx]; $('#flashFront').textContent = c[0]; $('#flashBack').textContent = c[1]; $('#flashCounter').textContent = (flashIdx + 1) + ' / ' + flashList.length; $('#flashcard').classList.remove('flipped'); }
+$('#flashcard').addEventListener('click', function () { this.classList.toggle('flipped'); });
+$('#flashcard').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#flashcard').classList.toggle('flipped'); } });
+$('#flashNext').addEventListener('click', () => { flashIdx = (flashIdx + 1) % flashList.length; drawFlash(); finishDeck(); });
+$('#flashPrev').addEventListener('click', () => { flashIdx = (flashIdx - 1 + flashList.length) % flashList.length; drawFlash(); });
+$('#flashShuffle').addEventListener('click', () => { flashList = shuffle(flashList); flashIdx = 0; drawFlash(); });
+let seen = 0; function finishDeck() { seen++; if (seen === flashList.length) { seen = 0; if (!ST.done['deck' + flashDeck]) { ST.done['deck' + flashDeck] = 1; addStars(5); } } }
+$$('.deckbtn').forEach(b => b.addEventListener('click', () => { seen = 0; setFlash(b.dataset.deck); }));
+const PLAN = [
+  ['p1', 'Flashcards: flip through the Fossil deck, then the Habitat deck (8 min)'],
+  ['p2', 'Quiz Lab: "My School Questions" until you get 17 or 18 right (8 min)'],
+  ['p3', 'Quiz Lab: one Fossil round and one Thrive or Not round (10 min)'],
+  ['p4', 'Fill-In: one Fossil round and one Habitat round (6 min)'],
+  ['p5', 'Explain It: 3 prompts, say the answer out loud first (6 min)'],
+  ['p6', 'Mini Mock Exam, then fix mistakes in Mistake Review (15 min)'],
+  ['p7', 'Tomorrow morning: 10 minutes of flashcards and the Test Tricks page']
+];
+function buildPlan() {
+  const box = $('#planBox'); box.innerHTML = '';
+  PLAN.forEach(p => { const cb = h('input', { type: 'checkbox', id: p[0] }); cb.checked = !!ST.plan[p[0]]; cb.addEventListener('change', () => { ST.plan[p[0]] = cb.checked; save(); }); box.append(h('label', { class: 'planitem', for: p[0] }, cb, ' ', p[1])); });
+}
+$('#resetBtn').addEventListener('click', () => { if (confirm('Erase all stars, scores and the mistake list on this device?')) { try { localStorage.removeItem(KEY); } catch (e) { } ST = loadState(); buildPlan(); renderTop(); renderReview(); } });
+
+/* ===== INIT ===== */
+(function bg() {
+  const wrap = $('#bgDecor'); const clouds = ['☁️', '☁️', '🌤️']; const things = ['🦴', '🦕', '🐚', '🌲', '🐊', '🌿'];
+  for (let i = 0; i < 3; i++) { const c = h('div', { class: 'cloud' }, clouds[i % 3]); c.style.top = (4 + i * 12) + '%'; c.style.animationDuration = (50 + i * 15) + 's'; c.style.animationDelay = (-i * 15) + 's'; wrap.append(c); }
+  for (let i = 0; i < 8; i++) { const d = h('div', { class: 'dino-float' }, things[i % things.length]); d.style.top = (Math.random() * 90) + '%'; d.style.left = (Math.random() * 95) + '%'; d.style.animationDelay = (-Math.random() * 4) + 's'; wrap.append(d); }
+})();
+buildPlan(); buildQuizLab(); buildTF(); buildFills(); buildExplain(); buildMatch(); buildSeq(); buildMemory(); buildMock(); setFlash('fossil'); renderTop();
+$('#qCount').textContent = QS.length;
+
+</script>
+</body>
+</html>
